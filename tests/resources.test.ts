@@ -11,6 +11,17 @@ import {
   usefulNookDigs,
 } from "../src/resourceInfo/daily";
 import { gemstone } from "../src/resourceInfo/gems";
+import {
+  acornMap,
+  bellCooldown,
+  bellDemons,
+  bellPassives,
+  bellSetting,
+  bellTargets,
+  coinInterest,
+  cupFights,
+  tombstoneSupply,
+} from "../src/resourceInfo/shinies";
 
 test("Möbius intervals use the number of completed encounters", () => {
   assert.deepEqual(
@@ -90,4 +101,117 @@ test("CyberRealm milestones switch on the test and reward turns", () => {
     "Collect the reward",
     "Complete",
   ]);
+});
+
+test("coin rollover preserves the minimum and rounds interest down", () => {
+  assert.deepEqual(
+    [0, 1, 19, 20, 21, 24, 25, 100].map(coinInterest),
+    [1, 3, 3, 3, 4, 4, 5, 20],
+  );
+});
+test("Cup of 13s starts with five charges and resets after a drop", () => {
+  assert.equal(cupFights(5, 0), 6);
+  assert.equal(cupFights(0, 1), 10);
+  assert.equal(cupFights(9, 2), 1);
+  assert.equal(cupFights(12, 3), 0);
+});
+test("acorn tracking keeps zone names, multiple effects and monster lists intact", () => {
+  assert.deepEqual(
+    [
+      ...acornMap(
+        "The Haunted Library:BANISH,BRIDGE_PARTS|Twin Peak:ITEM_DROPS",
+      ),
+    ],
+    [
+      ["The Haunted Library", "BANISH,BRIDGE_PARTS"],
+      ["Twin Peak", "ITEM_DROPS"],
+    ],
+  );
+  assert.equal(acornMap("91:234,456").get("91"), "234,456");
+  assert.equal(acornMap("").size, 0);
+});
+test("choir decodes both bell groups and ignores incomplete data", () => {
+  assert.deepEqual(bellSetting("1001010"), {
+    passive: "+1 familiar XP",
+    demon: "Vibrating",
+  });
+  assert.deepEqual(bellSetting("0000000"), {
+    passive: "No passive",
+    demon: "No demon",
+  });
+  assert.equal(bellSetting("1001"), null);
+  assert.equal(bellSetting("1111111")?.demon, "Attentive");
+});
+test("tombstones count whole sets of three chunks within the daily limit", () => {
+  assert.deepEqual(tombstoneSupply(8, 2, 11), {
+    ready: 2,
+    craftable: 2,
+    needed: 19,
+  });
+  assert.deepEqual(tombstoneSupply(6, 2, 3), {
+    ready: 2,
+    craftable: 1,
+    needed: 0,
+  });
+  assert.deepEqual(tombstoneSupply(40, 3, 0), {
+    ready: 0,
+    craftable: 0,
+    needed: 0,
+  });
+});
+
+test("choir groups all prefixes by monster and highlights 1001 first", () => {
+  const groups = bellTargets((prefix) => {
+    const id = 1 + (parseInt(prefix, 2) % 4);
+    return { id, name: `monster ${id}` };
+  });
+  assert.equal(groups.length, 4);
+  assert.equal(groups[0].name, "monster 2");
+  assert.deepEqual(
+    groups[0].options.map((p) => p.bits),
+    ["1001", "0001", "0101", "1101"],
+  );
+  assert.equal(groups[0].options[0].command, "familiar");
+  assert.equal(
+    new Set(groups.flatMap((g) => g.options.map((p) => p.bits))).size,
+    16,
+  );
+  assert.deepEqual(
+    bellTargets(() => ({ id: 0, name: "none" })),
+    [],
+  );
+});
+
+test("all choir previews agree with the displayed seven-bit setting", () => {
+  for (const passive of bellPassives) {
+    for (const demon of bellDemons) {
+      assert.deepEqual(bellSetting(passive.bits + demon.bits), {
+        passive: passive.label,
+        demon: demon.label,
+      });
+    }
+  }
+});
+
+test("bell cooldown survives refreshes and unlocks exactly 30 turns after tuning", () => {
+  const initial = bellCooldown("", "0000000", 0);
+  assert.equal(initial.remaining, 0);
+  const tuned = bellCooldown(initial.record, "1001010", 0);
+  assert.equal(tuned.remaining, 30);
+  assert.equal(bellCooldown(tuned.record, "1001010", 0).remaining, 30);
+  assert.equal(bellCooldown(tuned.record, "1001010", 29).remaining, 1);
+  assert.equal(bellCooldown(tuned.record, "1001010", 30).remaining, 0);
+  assert.equal(bellCooldown(tuned.record, "1001010", 31).remaining, 0);
+  assert.equal(bellCooldown(tuned.record, "1001011", 32).remaining, 30);
+});
+
+test("silencing a demon retains the timer and missing data does not reset it", () => {
+  assert.equal(bellCooldown("1001010:50", "1001010", 0).record, "1001010:50");
+  const muted = bellCooldown("1001010:50", "1001000", 25);
+  assert.equal(muted.remaining, 25);
+  assert.equal(bellCooldown(muted.record, "0000000", 30).remaining, 20);
+  assert.equal(bellCooldown(muted.record, "", 30).record, muted.record);
+  assert.equal(bellCooldown("", "1001010", 100).remaining, null);
+  assert.equal(bellCooldown("1001010:", "1001010", 104).remaining, null);
+  assert.equal(bellCooldown("1001010:111", "1001010", 104).remaining, 7);
 });

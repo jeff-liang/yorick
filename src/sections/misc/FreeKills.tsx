@@ -13,6 +13,7 @@ import { FC } from "react";
 import Line from "../../components/Line";
 import Tile from "../../components/Tile";
 import { remainingUses } from "../../resourceInfo/daily";
+import { coinKill, currentTombstones } from "../../resourceInfo/shinies";
 import { haveUnrestricted } from "../../util/available";
 import { inventoryLink } from "../../util/links";
 import { plural } from "../../util/text";
@@ -54,6 +55,21 @@ interface FreeKillSource {
 
 const SHERIFF_PIECES = $items`Sheriff pistol, Sheriff badge, Sheriff moustache`;
 const FREE_KILL_SOURCES: FreeKillSource[] = [
+  {
+    source: ["Interesting Coin", coinKill],
+    thing: Item.get("Interesting Coin"),
+    caption: () => "Interesting Coin flip",
+    remaining: () => 1,
+  },
+  {
+    source: ["Tombstones", () => true],
+    thing: Item.get("partial tombstone"),
+    caption: () => "partial tombstone",
+    remaining: () => {
+      const { ready, craftable } = currentTombstones();
+      return ready + craftable;
+    },
+  },
   {
     source: [
       "Legendary club",

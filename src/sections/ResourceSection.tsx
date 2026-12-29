@@ -91,9 +91,18 @@ import ShrunkenHead from "./resources/2025/ShrunkenHead";
 import SkeletonOfCrimboPast from "./resources/2025/SkeletonOfCrimboPast";
 import ArchaeologistsSpade from "./resources/2026/ArchaeologistsSpade";
 import BaseballDiamond from "./resources/2026/BaseballDiamond";
+import BlackRoseGarden from "./resources/2026/BlackRoseGarden";
+import CupOf13s from "./resources/2026/CupOf13s";
 import EternityCodpiece from "./resources/2026/EternityCodpiece";
 import Heartstone from "./resources/2026/Heartstone";
+import HellsBellChoir from "./resources/2026/HellsBellChoir";
+import InterestingCoin from "./resources/2026/InterestingCoin";
+import LegendaryAcorndion from "./resources/2026/LegendaryAcorndion";
+import LegendaryPastaWand from "./resources/2026/LegendaryPastaWand";
 import LegendarySealClubbingClub from "./resources/2026/LegendarySealClubbingClub";
+import MeatShieldMaiden from "./resources/2026/MeatShieldMaiden";
+import PortableLaughingStock from "./resources/2026/PortableLaughingStock";
+import SwordOfSWords from "./resources/2026/SwordOfSWords";
 import Numberology from "./resources/skill/Numberology";
 import TranscendentOlfaction from "./resources/skill/TranscendentOlfaction";
 
@@ -221,6 +230,15 @@ const ResourceSection = () => (
       EternityCodpiece,
       Heartstone,
       LegendarySealClubbingClub,
+      LegendaryPastaWand,
+      SwordOfSWords,
+      CupOf13s,
+      PortableLaughingStock,
+      InterestingCoin,
+      MeatShieldMaiden,
+      BlackRoseGarden,
+      LegendaryAcorndion,
+      HellsBellChoir,
 
       /* Nags only */
       BeatenUp,

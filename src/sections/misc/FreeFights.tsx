@@ -15,6 +15,7 @@ import { FC } from "react";
 import AdviceTooltipIcon from "../../components/AdviceTooltipIcon";
 import Line from "../../components/Line";
 import Tile from "../../components/Tile";
+import { vibratingFights } from "../../resourceInfo/shinies";
 import { haveUnrestricted } from "../../util/available";
 import { inventoryLink, skillLink } from "../../util/links";
 import { questStarted } from "../../util/quest";
@@ -22,6 +23,18 @@ import { renderSourceList, Source } from "../../util/source";
 import { plural } from "../../util/text";
 
 const FREE_FIGHTS: Source[] = [
+  {
+    name: "Hell's Bell Choir",
+    remaining: vibratingFights,
+    render: ({ remaining }) => (
+      <Line href="/campground.php?action=workshed">
+        {plural(remaining, "free vibrating demon fight")}.{" "}
+        {getProperty("hellsBellChoirBells").endsWith("010")
+          ? "Seek natural encounters."
+          : "Tune the last three bells to 010."}
+      </Line>
+    ),
+  },
   {
     name: "Baseball Diamond",
     remaining: () =>

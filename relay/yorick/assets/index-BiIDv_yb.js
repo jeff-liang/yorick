@@ -8591,8 +8591,8 @@ function trim(value) {
 function match(value, pattern) {
   return (value = pattern.exec(value)) ? value[0] : value;
 }
-function replace(value, pattern, replacement) {
-  return value.replace(pattern, replacement);
+function replace(value, pattern, replacement2) {
+  return value.replace(pattern, replacement2);
 }
 function indexof(value, search) {
   return value.indexOf(search);
@@ -20725,6 +20725,12 @@ const fieldAnatomy$1 = createAnatomy("field").parts(
   "requiredIndicator"
 );
 fieldAnatomy$1.build();
+const FieldSelect = reactExports.forwardRef((props, ref2) => {
+  const field = useFieldContext();
+  const mergedProps = mergeProps(field == null ? void 0 : field.getSelectProps(), props);
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(ark.select, { ...mergedProps, ref: ref2 });
+});
+FieldSelect.displayName = "FieldSelect";
 var anatomy$f = createAnatomy("file-upload").parts(
   "root",
   "dropzone",
@@ -29094,7 +29100,7 @@ const createSlotRecipeContext = (options) => {
     name: `${contextName}StylesContext`,
     errorMessage: `use${contextName}Styles returned is 'undefined'. Seems you forgot to wrap the components in "<${contextName}.Root />" `
   });
-  const [ClassNamesProvider2, useClassNames] = createContext({
+  const [ClassNamesProvider2, useClassNames2] = createContext({
     name: `${contextName}ClassNameContext`,
     errorMessage: `use${contextName}ClassNames returned is 'undefined'. Seems you forgot to wrap the components in "<${contextName}.Root />" `,
     strict: false
@@ -29155,7 +29161,7 @@ const createSlotRecipeContext = (options) => {
     const SuperComponent = chakra(Component, {}, options2);
     const StyledComponent = reactExports.forwardRef((props, ref2) => {
       const styles = useStyles();
-      const classNames = useClassNames();
+      const classNames = useClassNames2();
       const className = classNames == null ? void 0 : classNames[slot];
       return /* @__PURE__ */ jsxRuntimeExports.jsx(
         SuperComponent,
@@ -29180,8 +29186,23 @@ const createSlotRecipeContext = (options) => {
     withContext: withContext2,
     withRootProvider: withRootProvider2,
     useStyles,
-    useClassNames
+    useClassNames: useClassNames2
   };
+};
+const ChevronDownIcon = (props) => {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    chakra.svg,
+    {
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: "2",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      ...props,
+      children: /* @__PURE__ */ jsxRuntimeExports.jsx("path", { d: "m6 9 6 6 6-6" })
+    }
+  );
 };
 const CheckCircleIcon = (props) => /* @__PURE__ */ jsxRuntimeExports.jsx(
   chakra.svg,
@@ -29213,14 +29234,14 @@ const CloseIcon = (props) => /* @__PURE__ */ jsxRuntimeExports.jsx(chakra.svg, {
     d: "M18.7071 6.70711C19.0976 6.31658 19.0976 5.68342 18.7071 5.29289C18.3166 4.90237 17.6834 4.90237 17.2929 5.29289L12 10.5858L6.70711 5.29289C6.31658 4.90237 5.68342 4.90237 5.29289 5.29289C4.90237 5.68342 4.90237 6.31658 5.29289 6.70711L10.5858 12L5.29289 17.2929C4.90237 17.6834 4.90237 18.3166 5.29289 18.7071C5.68342 19.0976 6.31658 19.0976 6.70711 18.7071L12 13.4142L17.2929 18.7071C17.6834 19.0976 18.3166 19.0976 18.7071 18.7071C19.0976 18.3166 19.0976 17.6834 18.7071 17.2929L13.4142 12L18.7071 6.70711Z"
   }
 ) });
-const { PropsProvider: PropsProvider$g, withContext: withContext$i } = createRecipeContext({
+const { PropsProvider: PropsProvider$h, withContext: withContext$i } = createRecipeContext({
   key: "badge"
 });
 const Badge = withContext$i("span");
 const Box = chakra("div");
 Box.displayName = "Box";
 const Span = chakra("span");
-const { withContext: withContext$h, PropsProvider: PropsProvider$f } = createRecipeContext({
+const { withContext: withContext$h, PropsProvider: PropsProvider$g } = createRecipeContext({
   key: "button"
 });
 const Button$1 = withContext$h("button", {
@@ -29241,12 +29262,12 @@ const IconButton = reactExports.forwardRef(
   }
 );
 const {
-  withProvider: withProvider$4,
+  withProvider: withProvider$5,
   withContext: withContext$g,
   useStyles: useCardStyles,
-  PropsProvider: PropsProvider$e
+  PropsProvider: PropsProvider$f
 } = createSlotRecipeContext({ key: "card" });
-const CardRoot = withProvider$4(
+const CardRoot = withProvider$5(
   "div",
   "root"
 );
@@ -29297,21 +29318,21 @@ const AbsoluteCenter = chakra("div", {
 });
 AbsoluteCenter.displayName = "AbsoluteCenter";
 const dataAttr = (condition) => condition ? "" : void 0;
-const { withContext: withContext$f, PropsProvider: PropsProvider$d } = createRecipeContext({
+const { withContext: withContext$f, PropsProvider: PropsProvider$e } = createRecipeContext({
   key: "code"
 });
 const Code = withContext$f("code");
 const {
-  withProvider: withProvider$3,
+  withProvider: withProvider$4,
   withContext: withContext$e,
   useStyles: useCollapsibleStyles,
-  PropsProvider: PropsProvider$c
+  PropsProvider: PropsProvider$d
 } = createSlotRecipeContext({ key: "collapsible" });
-withProvider$3(CollapsibleRootProvider, "root", { forwardAsChild: true });
-const CollapsibleRoot = withProvider$3(CollapsibleRoot$1, "root", { forwardAsChild: true });
+withProvider$4(CollapsibleRootProvider, "root", { forwardAsChild: true });
+const CollapsibleRoot = withProvider$4(CollapsibleRoot$1, "root", { forwardAsChild: true });
 withContext$e(CollapsibleTrigger, "trigger", { forwardAsChild: true });
 const CollapsibleContent = withContext$e(CollapsibleContent$1, "content", { forwardAsChild: true });
-const { withContext: withContext$d, PropsProvider: PropsProvider$b } = createRecipeContext({
+const { withContext: withContext$d, PropsProvider: PropsProvider$c } = createRecipeContext({
   key: "container"
 });
 const Container = withContext$d("div");
@@ -29501,7 +29522,7 @@ const Image = reactExports.forwardRef(
     );
   }
 );
-const { withContext: withContext$b, PropsProvider: PropsProvider$a } = createRecipeContext({
+const { withContext: withContext$b, PropsProvider: PropsProvider$b } = createRecipeContext({
   key: "input"
 });
 const Input = withContext$b(FieldInput);
@@ -29528,17 +29549,17 @@ const InputElement = chakra("div", {
     }
   }
 });
-const { withContext: withContext$a, PropsProvider: PropsProvider$9 } = createRecipeContext({
+const { withContext: withContext$a, PropsProvider: PropsProvider$a } = createRecipeContext({
   key: "link"
 });
 const Link = withContext$a("a");
 const {
-  withProvider: withProvider$2,
+  withProvider: withProvider$3,
   withContext: withContext$9,
   useStyles: useListStyles,
-  PropsProvider: PropsProvider$8
+  PropsProvider: PropsProvider$9
 } = createSlotRecipeContext({ key: "list" });
-const ListRoot = withProvider$2(
+const ListRoot = withProvider$3(
   "ul",
   "root",
   { defaultProps: { role: "list" } }
@@ -29548,6 +29569,61 @@ const ListIndicator = withContext$9(
   "span",
   "indicator"
 );
+const [BasePropsProvider, useBasePropsContext] = createContext({
+  name: "BasePropsContext",
+  hookName: "useBasePropsContext",
+  providerName: "<NativeSelect />",
+  strict: false
+});
+const {
+  withProvider: withProvider$2,
+  useClassNames,
+  useStyles: useNativeSelectStyles,
+  PropsProvider: PropsProvider$8
+} = createSlotRecipeContext({ key: "nativeSelect" });
+const NativeSelectRoot = withProvider$2("div", "root", {
+  wrapElement(element, props) {
+    const field = useFieldContext();
+    const disabled = Boolean((field == null ? void 0 : field.disabled) ?? props.disabled);
+    const invalid = Boolean((field == null ? void 0 : field.invalid) ?? props.invalid);
+    return /* @__PURE__ */ jsxRuntimeExports.jsx(BasePropsProvider, { value: { disabled, invalid }, children: element });
+  }
+});
+const StyledSelect = chakra(FieldSelect, {}, { forwardAsChild: true });
+const NativeSelectField = reactExports.forwardRef(function NativeSelectField2(props, ref2) {
+  const { children, placeholder, ...restProps } = props;
+  const styles = useNativeSelectStyles();
+  const classNames = useClassNames();
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    StyledSelect,
+    {
+      ...restProps,
+      ref: ref2,
+      className: cx(classNames.field, props.className),
+      css: [styles.field, props.css],
+      children: [
+        placeholder && /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", children: placeholder }),
+        children
+      ]
+    }
+  );
+});
+function NativeSelectIndicator(props) {
+  const styles = useNativeSelectStyles();
+  const { disabled, invalid } = useBasePropsContext();
+  const classNames = useClassNames();
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    chakra.div,
+    {
+      ...props,
+      "data-disabled": dataAttr(disabled),
+      "data-invalid": dataAttr(invalid),
+      className: cx(classNames.indicator, props.className),
+      css: [styles.indicator, props.css],
+      children: props.children ?? /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronDownIcon, {})
+    }
+  );
+}
 const {
   withRootProvider: withRootProvider$1,
   withContext: withContext$8,
@@ -32655,6 +32731,9 @@ function getIngredients(...args) {
 function getMonsters(...args) {
   return remoteCallFunction("getMonsters", args, []);
 }
+function getPower(...args) {
+  return remoteCallFunction("getPower", args, 0);
+}
 function getProperty(...args) {
   return remoteCallFunction("getProperty", args, "");
 }
@@ -32756,6 +32835,9 @@ function myHash(...args) {
 }
 function myHp(...args) {
   return remoteCallFunction("myHp", args, 0);
+}
+function myId(...args) {
+  return remoteCallFunction("myId", args, "");
 }
 function myInebriety(...args) {
   return remoteCallFunction("myInebriety", args, 0);
@@ -34381,7 +34463,7 @@ function symbolsUsed() {
 function available(...symbols) {
   return symbols.every((symbol) => !symbolsUsed().includes(symbol));
 }
-function remainingUses() {
+function remainingUses$1() {
   return RINGS[3].filter((symbol) => available(symbol)).length;
 }
 Object.freeze({
@@ -41435,6 +41517,47 @@ const Monsters = ({ location, target = [] }) => {
     "."
   ] });
 };
+function flag(property) {
+  return getProperty(property) === "true";
+}
+function remainingUses(property, limit) {
+  return Math.max(0, limit - Math.max(0, Number(getProperty(property)) || 0));
+}
+function mobiusInterval(encounters) {
+  return [4, 7, 13, 19, 25, 31][encounters] ?? (encounters < 11 ? 41 : encounters < 16 ? 51 : 76);
+}
+function bloodCost(casts) {
+  const costs = [
+    11,
+    23,
+    37,
+    110,
+    230,
+    370,
+    1100,
+    2300,
+    3700,
+    11e3,
+    23e3,
+    37e3,
+    42e4,
+    11e5,
+    23e5,
+    37e5
+  ];
+  return costs[Math.min(casts, costs.length - 1)];
+}
+function usefulNookDigs(evil, eyes, digs) {
+  return Math.max(0, Math.min(digs, Math.ceil((evil - 13) / 3) - eyes));
+}
+function cyberMilestone(turns) {
+  if (turns >= 20) return "Complete";
+  if (turns === 19) return "Collect the reward";
+  if (turns === 9) return "Get 11 elemental resistance for the test";
+  const test = turns < 9;
+  const fights = (test ? 9 : 19) - turns;
+  return `${fights} combat${fights === 1 ? "" : "s"} until the ${test ? "resistance test" : "reward"}`;
+}
 const getZoneDisplay = (zone, evil, quickInfo, zoneStrategy) => {
   if (evil === 0) return null;
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(LinkBlock, { href: "/crypt.php", children: [
@@ -41519,11 +41642,19 @@ const Level7 = () => {
   const step = questStep("questL07Cyrptic");
   const useFireExtinguisher = have$b($item`industrial fire extinguisher`) && get$1("_fireExtinguisherCharge") > 20 && !get$1("fireExtinguisherCyrptUsed");
   const dragonReady = nookEvil === 0 && nicheEvil === 0 && crannyEvil === 0 && alcoveEvil === 0;
+  const digs = nookEvil > 13 && haveUnrestricted(Item.get("Archaeologist's Spade")) ? usefulNookDigs(
+    nookEvil,
+    evilEyeCount,
+    remainingUses("_archSpadeDigs", 11)
+  ) : 0;
   let mainElement = /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Kill the Bonerdagon." });
   if (!dragonReady) {
     mainElement = /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
       useFireExtinguisher && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Use Fire Extinguisher: Replace the Chill for -10 evil in one zone." }),
       getZoneDisplay("Nook", nookEvil, "+item drop, banish", [
+        ...digs > 0 ? [
+          `Use up to ${plural(digs, "Spade dig")} for free skeleton kills.`
+        ] : [],
         `${Math.min(100, (1 + itemDropModifier() / 100) * 20).toFixed(
           0
         )}% chance of evil eyes.`
@@ -41540,9 +41671,10 @@ const Level7 = () => {
         )
       ]),
       getZoneDisplay("Cranny", crannyEvil, "+ML, -combat", [
-        `~${Math.max(3, Math.sqrt(monsterLevelWithPercent())).toFixed(
-          1
-        )} evil per swarm of ghuol whelps`,
+        `~${Math.max(
+          3,
+          Math.sqrt(Math.max(monsterLevelWithPercent(), 0))
+        ).toFixed(1)} evil per swarm of ghuol whelps`,
         "Pick 4th option in NC."
       ]),
       getZoneDisplay("Alcove", alcoveEvil, "+init, -combat", [
@@ -42813,7 +42945,148 @@ const Faxes = () => {
     }
   );
 };
+function coinInterest(coins) {
+  return coins === 0 ? 1 : coins <= 20 ? 3 : Math.floor(coins / 5);
+}
+function coinKill() {
+  return haveUnrestricted(Item.get("Interesting Coin")) && !flag("_interestingCoinHeads");
+}
+function cupFights(charges, drops) {
+  return Math.max(0, (drops === 0 ? 11 : 10) - charges);
+}
+function acornMap(value) {
+  const entries = /* @__PURE__ */ new Map();
+  for (const pair of value.split("|")) {
+    const separator = pair.lastIndexOf(":");
+    if (separator > 0) {
+      entries.set(pair.slice(0, separator), pair.slice(separator + 1));
+    }
+  }
+  return entries;
+}
+function choirInstalled() {
+  const choir = Item.get("Hell's Bell Choir");
+  return getWorkshed() === choir && isUnrestricted(choir) && isNormalCampgroundPath();
+}
+function vibratingFights() {
+  if (!choirInstalled()) return 0;
+  return Math.min(
+    remainingUses("_vibratingDemonsDefeated", 7),
+    remainingUses("_hellsBellChoirDemonsDefeated", 66)
+  );
+}
+const familiarXP = "1001";
+const bellPassives = [
+  { bits: "0000", label: "No passive", command: "nopassive" },
+  { bits: "0001", label: "Muscle", command: "muscle" },
+  { bits: "0010", label: "Mysticality", command: "mysticality" },
+  { bits: "0011", label: "Moxie", command: "moxie" },
+  { bits: "0100", label: "All substats", command: "stats" },
+  { bits: "0101", label: "+10 HP", command: "hp" },
+  { bits: "0110", label: "+10 MP", command: "mp" },
+  { bits: "0111", label: "+5 HP and MP", command: "hpmp" },
+  { bits: "1000", label: "+10 Meat", command: "meat" },
+  { bits: "1001", label: "+1 familiar XP", command: "familiar" },
+  { bits: "1010", label: "Physical damage", command: "physical" },
+  { bits: "1011", label: "Hot damage", command: "hot" },
+  { bits: "1100", label: "Cold damage", command: "cold" },
+  { bits: "1101", label: "Spooky damage", command: "spooky" },
+  { bits: "1110", label: "Stench damage", command: "stench" },
+  { bits: "1111", label: "Sleaze damage", command: "sleaze" }
+];
+const bellDemons = [
+  { bits: "000", label: "No demon", command: "nodemon" },
+  { bits: "001", label: "Knife-faced", command: "knife" },
+  { bits: "010", label: "Vibrating", command: "vibrating" },
+  { bits: "011", label: "Collector", command: "collector" },
+  { bits: "100", label: "Boozehound", command: "boozehound" },
+  { bits: "101", label: "Abdominous", command: "abdominous" },
+  { bits: "110", label: "Overdressed", command: "overdressed" },
+  { bits: "111", label: "Attentive", command: "attentive" }
+];
+function bellSetting(bits) {
+  if (!/^[01]{7}$/.test(bits)) return null;
+  return {
+    passive: bellPassives[parseInt(bits.slice(0, 4), 2)].label,
+    demon: bellDemons[parseInt(bits.slice(4), 2)].label
+  };
+}
+const retuneInterval = 30;
+function bellCooldown(record, bits, turn) {
+  const [previous, savedTurn] = record.split(":");
+  const known = bellSetting(previous) !== null;
+  const ready = Number(savedTurn);
+  let readyAt = known && savedTurn && Number.isInteger(ready) && ready >= 0 ? ready : null;
+  if (!bellSetting(bits)) return { record, remaining: null };
+  if (readyAt !== null && readyAt > turn + retuneInterval) {
+    return { record, remaining: retuneInterval };
+  }
+  if (!known) {
+    if (bits === "0000000") readyAt = 0;
+  } else if (previous !== bits) {
+    const silenced = bits === "0000000" || bits.endsWith("000") && previous.slice(0, 4) === bits.slice(0, 4);
+    if (!silenced) readyAt = turn + retuneInterval;
+  }
+  return {
+    record: `${bits}:${readyAt ?? ""}`,
+    remaining: readyAt === null ? null : Math.max(0, readyAt - turn)
+  };
+}
+const previewOrder = [...bellPassives].sort(
+  (a, b2) => Number(b2.bits === familiarXP) - Number(a.bits === familiarXP)
+);
+function bellTargets(lookup) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const passive of previewOrder) {
+    const monster = lookup(passive.bits);
+    if (monster.id <= 0) continue;
+    const group2 = groups.get(monster.id) ?? { name: monster.name, options: [] };
+    group2.options.push(passive);
+    groups.set(monster.id, group2);
+  }
+  return [...groups.values()];
+}
+function tombstoneSupply(chunks, stones, usesLeft) {
+  const ready = Math.min(usesLeft, stones);
+  const craftable = Math.min(usesLeft - ready, Math.floor(chunks / 3));
+  return {
+    ready,
+    craftable,
+    needed: Math.max(0, 3 * (usesLeft - ready) - chunks)
+  };
+}
+function currentTombstones() {
+  const chunk2 = Item.get("statuary chunk");
+  const stone = Item.get("partial tombstone");
+  const chunks = isUnrestricted(chunk2) ? availableAmount(chunk2) : 0;
+  const usesLeft = isUnrestricted(stone) ? remainingUses("_partialTombstonesUsed", 11) : 0;
+  return {
+    chunks,
+    ...tombstoneSupply(chunks, availableAmount(stone), usesLeft)
+  };
+}
 const FREE_FIGHTS = [
+  {
+    name: "Hell's Bell Choir",
+    remaining: vibratingFights,
+    render: ({ remaining }) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { href: "/campground.php?action=workshed", children: [
+      plural(remaining, "free vibrating demon fight"),
+      ".",
+      " ",
+      getProperty("hellsBellChoirBells").endsWith("010") ? "Seek natural encounters." : "Tune the last three bells to 010."
+    ] })
+  },
+  {
+    name: "Baseball Diamond",
+    remaining: () => getProperty("_curveballMonster") ? +getProperty("_curveballFightsLeft") : 0,
+    render: ({ remaining }) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(remaining, "free curveball copy", "free curveball copies"),
+      " of",
+      " ",
+      getProperty("_curveballMonster"),
+      "."
+    ] })
+  },
   {
     name: "Snojo",
     remaining: () => +canAdventure($location`The X-32-F Combat Training Snowman`) && 10 - get$1("_snojoFreeFights"),
@@ -42966,6 +43239,40 @@ function nineVoltCount() {
 }
 const SHERIFF_PIECES = $items`Sheriff pistol, Sheriff badge, Sheriff moustache`;
 const FREE_KILL_SOURCES = [
+  {
+    source: ["Interesting Coin", coinKill],
+    thing: Item.get("Interesting Coin"),
+    caption: () => "Interesting Coin flip",
+    remaining: () => 1
+  },
+  {
+    source: ["Tombstones", () => true],
+    thing: Item.get("partial tombstone"),
+    caption: () => "partial tombstone",
+    remaining: () => {
+      const { ready, craftable } = currentTombstones();
+      return ready + craftable;
+    }
+  },
+  {
+    source: [
+      "Legendary club",
+      () => haveUnrestricted(Item.get("legendary seal-clubbing club"))
+    ],
+    thing: Skill.get("Club 'Em Back in Time"),
+    caption: () => "Back in Time kill without drops",
+    captionPlural: () => "Back in Time kills without drops",
+    remaining: () => remainingUses("_clubEmTimeUsed", 5)
+  },
+  {
+    source: [
+      "Archaeologist's Spade",
+      () => haveUnrestricted(Item.get("Archaeologist's Spade"))
+    ],
+    thing: Item.get("Archaeologist's Spade"),
+    caption: () => "skeleton dig",
+    remaining: () => remainingUses("_archSpadeDigs", 11)
+  },
   {
     source: $skill`Shattering Punch`,
     thing: $skill`Shattering Punch`,
@@ -43256,7 +43563,28 @@ const FreeZones = () => {
     }
   );
 };
+function codpieceGems() {
+  return [1, 2, 3, 4, 5].map((n2) => equippedItem(Slot.get(`codpiece${n2}`)));
+}
+function gemstone(gem) {
+  const codpiece = Item.get("The Eternity Codpiece");
+  const socketed = haveUnrestricted(codpiece) && codpieceGems().includes(gem);
+  const gear = socketed ? codpiece : gem;
+  return {
+    available: socketed ? isUnrestricted(gem) : haveUnrestricted(gem),
+    equipped: haveEquipped(gear),
+    gear,
+    socketed
+  };
+}
 const LUCKY_SOURCES = [
+  {
+    name: "Heartstone",
+    remaining: () => Number(
+      flag("heartstoneLuckUnlocked") && !flag("_heartstoneLuckUsed") && gemstone(Item.get("Heartstone")).available
+    ),
+    render: () => /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { equipItem: gemstone(Item.get("Heartstone")).gear, children: "1 Heartstone LUCK cast." })
+  },
   {
     name: "Hermit",
     remaining: () => 3 - get$1("_cloversPurchased") + availableAmount($item`11-leaf clover`),
@@ -43454,6 +43782,14 @@ const Muffin = () => {
 };
 const JELLYFISH_PROBABILITY = [1, 1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 20];
 const FORCE_SOURCES = [
+  {
+    name: "Allied Radio Backpack",
+    remaining: () => haveUnrestricted(Item.get("Allied Radio Backpack")) ? remainingUses("_alliedRadioDropsUsed", 3) : 0,
+    render: ({ remaining }) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { href: inventoryActionLink("requestdrop"), children: [
+      plural(remaining, "Sniper Support request"),
+      " (shared with other airdrops)."
+    ] })
+  },
   {
     name: "Clara's bell",
     remaining: () => +haveUnrestricted($item`Clara's bell`) && 1 - +get$1("_claraBellUsed"),
@@ -47797,7 +48133,7 @@ const CinchoDeMayo = () => {
     additionalCinchSources["mother's necklace"] = 25;
   }
   if (haveUnrestricted($item`Mayam Calendar`)) {
-    const chairAvailable = remainingUses() > 0 && available("chair");
+    const chairAvailable = remainingUses$1() > 0 && available("chair");
     const resetAvailable = get$1("lastTempleAdventures") < myAscensions();
     if (chairAvailable && resetAvailable) {
       additionalCinchSources["Mayam chair plus reset chair"] = 50;
@@ -49534,9 +49870,164 @@ const TearawayPants = () => {
     }
   );
 };
+function AlliedRadioBackpack() {
+  const radio = Item.get("Allied Radio Backpack");
+  if (!haveUnrestricted(radio)) return null;
+  const drops = remainingUses("_alliedRadioDropsUsed", 3);
+  if (!drops) return null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: radio, href: inventoryActionLink("requestdrop"), children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(drops, "airdrop"),
+      " left. Request SNIPER SUPPORT to force a noncombat."
+    ] }),
+    !flag("_alliedRadioMaterielIntel") && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "MATERIAL INTEL gives +100% item drops for 10 turns." }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Request FUEL or RATIONS for adventures." })
+  ] });
+}
+function AprilShowerThoughts() {
+  const shield = Item.get("April Shower Thoughts shield");
+  const owned = haveUnrestricted(shield);
+  const collect = owned && !flag("_aprilShowerGlobsCollected");
+  const ray = owned && have$b($skill`Northern Explosion`) && !flag("_aprilShowerNorthernExplosion");
+  const equipped = haveEquipped(shield);
+  useNag(
+    () => ({
+      id: "shower-thoughts",
+      priority: NagPriority.LOW,
+      imageUrl: "/images/itemimages/aprilcal.gif",
+      node: (collect || ray && equipped) && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        Tile,
+        {
+          header: "April Shower Thoughts",
+          id: "shower-reminder",
+          linkedContent: shield,
+          children: [
+            collect && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { href: inventoryActionLink("shower"), children: "Collect today's globs." }),
+            ray && equipped && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Northern Explosion can yellow ray a monster." })
+          ]
+        }
+      )
+    }),
+    [collect, ray, equipped, shield]
+  );
+  if (!owned) return null;
+  const globs = availableAmount(Item.get("glob of wet paper"));
+  if (!globs && !collect && !ray) return null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: shield, href: "/shop.php?whichshop=showerthoughts", children: [
+    collect && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { href: inventoryActionLink("shower"), children: "Shower for globs." }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(globs, "glob", "globs"),
+      " of wet paper for crafting."
+    ] }),
+    ray && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { equipItem: shield, children: [
+      !equipped && "Equip the shield. ",
+      "Northern Explosion yellow ray available."
+    ] })
+  ] });
+}
+const skills$2 = [
+  ["RefractedGaze", "Refracted Gaze", "Mysticality"],
+  ["SweatBullets", "Sweat Bullets (free kill)", "Moxie"],
+  ["SweatEquity", "Sweat Equity", "Moxie"],
+  ["BloodGeyser", "Blood Geyser", "Muscle"],
+  ["BloodBath", "Blood Bath", "Muscle"],
+  ["BloodThinner", "Blood Thinner", "Muscle"],
+  ["Dialitup", "Dial it up to 11", "Mysticality"],
+  ["SpinalTapas", "Spinal Tapas", "Mysticality"],
+  ["PheromoneCocktail", "Pheromone Cocktail", "Moxie"]
+];
+function BloodCubicZirconia() {
+  const gem = Item.get("blood cubic zirconia");
+  const { available: available2, equipped, gear, socketed } = gemstone(gem);
+  if (!available2) return null;
+  const charges = +getProperty("markYourTerritoryCharges");
+  const costs = skills$2.map(([key, name, stat]) => {
+    const cost = bloodCost(+getProperty(`_bcz${key}Casts`));
+    return /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { color: cost >= 11e5 ? "red.solid" : void 0, children: [
+      name,
+      " costs ",
+      cost.toLocaleString(),
+      " ",
+      stat,
+      " substats."
+    ] }, key);
+  });
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: gem, children: [
+    socketed && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "In the Eternity Codpiece." }),
+    !equipped && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { equipItem: gear, children: [
+      "Equip ",
+      gear.name,
+      " for skills."
+    ] }),
+    costs.slice(0, 3),
+    equipped && haveEquipped(Item.get("Monodent of the Sea")) && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Seadent equipped for FLEESH." }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("summary", { children: "Other cast costs" }),
+      costs.slice(3)
+    ] }),
+    charges > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(charges, "Mark Your Territory charge"),
+      " for all-day banishes. Costs a turn and destroys drops."
+    ] })
+  ] });
+}
+function CoolerYeti() {
+  const yeti = Familiar.get("Cooler Yeti");
+  const available2 = haveUnrestricted(yeti) && inebrietyLimit() > 0;
+  const xp = yeti.experience;
+  const gain = 1 + numericModifier("Familiar Experience");
+  const double = !flag("_coolerYetiAdventures");
+  const active = myFamiliar() === yeti;
+  const ready = available2 && active && double && xp >= 400;
+  useNag(
+    () => ({
+      id: "yeti-double",
+      priority: NagPriority.MID,
+      imageUrl: "/images/itemimages/cooleryeti.gif",
+      node: ready && /* @__PURE__ */ jsxRuntimeExports.jsx(
+        Tile,
+        {
+          header: "Double your next drink",
+          id: "yeti-double",
+          linkedContent: yeti,
+          href: "/main.php?talktoyeti=1",
+          linkEntireTile: true,
+          children: "Talk to your Yeti before drinking to spend 400 familiar XP."
+        }
+      )
+    }),
+    [ready, yeti]
+  );
+  if (!available2) return null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    Tile,
+    {
+      linkedContent: yeti,
+      href: active ? "/main.php?talktoyeti=1" : "/familiar.php",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          xp,
+          " familiar XP. Current gain ",
+          gain,
+          " per fight."
+        ] }),
+        double && (xp >= 400 ? /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { takeFamiliar: yeti, color: "blue.solid", children: [
+          !active && "Switch to your Yeti. ",
+          "Spend 400 XP to double your next drink's adventures."
+        ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          400 - xp,
+          " XP to double your next drink",
+          gain > 0 && ` (about ${plural(Math.ceil((400 - xp) / gain), "fight")})`,
+          "."
+        ] })),
+        xp >= 225 && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Spend 225 XP for 100 turns of +100% item and Meat drops." })
+      ]
+    }
+  );
+}
 const CyberRealm = () => {
   const haveCyberRealm = haveUnrestricted($item`server room key`);
-  const overclockFights = get$1("_cyberFreeFights");
+  const overclockFights = haveUnrestricted($skill`OVERCLOCK(10)`) ? get$1("_cyberFreeFights") : 10;
   const batWingsFights = get$1("_batWingsFreeFights");
   const batWingsEquipped = haveEquipped($item`bat wings`);
   const inCyberRealm = $locations`Cyberzone 1, Cyberzone 2, Cyberzone 3`.includes(myLocation());
@@ -49562,7 +50053,38 @@ const CyberRealm = () => {
       overclockFights
     ]
   );
-  return null;
+  if (!haveCyberRealm) return null;
+  const turns = [
+    get$1("_cyberZone1Turns"),
+    get$1("_cyberZone2Turns"),
+    get$1("_cyberZone3Turns")
+  ];
+  const remaining = turns.reduce((total, n2) => total + Math.max(0, 20 - n2), 0);
+  if (!remaining) return null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    Tile,
+    {
+      header: "CyberRealm",
+      linkedContent: $item`server room key`,
+      href: "/place.php?whichplace=serverroom",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          plural(remaining, "adventure"),
+          " left, including",
+          " ",
+          Math.min(remaining, Math.max(0, 10 - overclockFights)),
+          " free with OVERCLOCK."
+        ] }),
+        turns.map((n2, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { color: n2 === 9 || n2 === 19 ? "blue.solid" : void 0, children: [
+          "Zone ",
+          i + 1,
+          " — ",
+          cyberMilestone(n2),
+          "."
+        ] }, i))
+      ]
+    }
+  );
 };
 function renderNeedBonus(need, bonus) {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
@@ -49663,8 +50185,1356 @@ const McHugeLargeDuffelBag = () => {
     }),
     [duffelBag, duffelBagOpen, haveDuffelBag]
   );
-  return null;
+  if (!haveDuffelBag || !duffelBagOpen) return null;
+  const avalanches = 3 - get$1("_mcHugeLargeAvalancheUses");
+  const slashes = 3 - get$1("_mcHugeLargeSlashUses");
+  if (avalanches <= 0 && slashes <= 0) return null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    Tile,
+    {
+      linkedContent: duffelBag,
+      header: "McHugeLarge ski set",
+      href: inventoryLink("McHugeLarge"),
+      children: [
+        avalanches > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { equipItem: $item`McHugeLarge left ski`, children: [
+          "Left ski — ",
+          plural(avalanches, "Avalanche use"),
+          " to force noncombats."
+        ] }),
+        slashes > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { equipItem: $item`McHugeLarge left pole`, children: [
+          "Left pole — ",
+          plural(slashes, "Slash use"),
+          " to track monsters."
+        ] })
+      ]
+    }
+  );
 };
+function MobiusRing() {
+  const ring = Item.get("M&ouml;bius ring");
+  const owned = haveUnrestricted(ring);
+  const last2 = +getProperty("_lastMobiusStripTurn");
+  const count = +getProperty("_mobiusStripEncounters");
+  const elapsed = last2 ? totalTurnsPlayed() - last2 : myTurncount();
+  const wait = Math.max(0, mobiusInterval(count) - elapsed);
+  const free = remainingUses("_timeCopsFoughtToday", 11);
+  const danger = owned && !free && haveEquipped(ring);
+  useNag(
+    () => ({
+      id: "mobius-warning",
+      priority: danger ? NagPriority.ERROR : NagPriority.MID,
+      imageUrl: "/images/itemimages/moebiusring.gif",
+      node: owned && (danger || !wait && free > 0) && /* @__PURE__ */ jsxRuntimeExports.jsx(Tile, { header: "Möbius ring", id: "mobius-reminder", linkedContent: ring, children: danger ? "Time cops now cost turns. Consider removing the ring." : "Wear the ring for a Möbius noncombat now." })
+    }),
+    [danger, owned, wait, free, ring]
+  );
+  if (!owned) return null;
+  const paradox = remoteCall("myParadoxicity", [], 0);
+  const rate = paradox === 19 ? 19 : 2 ** Math.min(5, 1 + Math.floor(paradox / 5));
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: ring, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Noncombat #",
+      count + 1,
+      " ",
+      wait ? `in ${plural(wait, "turn")}` : "available now",
+      ". The following one is at least ",
+      wait + mobiusInterval(count + 1),
+      " turns away."
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { color: !free ? "red.solid" : void 0, children: [
+      free,
+      "/11 free time cops left at ",
+      rate,
+      "% encounter rate."
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      paradox,
+      " Paradoxicity.",
+      " ",
+      paradox < 13 && "Reach 13 for +100% item and +50% booze drops."
+    ] })
+  ] });
+}
+function Monodent() {
+  const dent = Item.get("Monodent of the Sea");
+  if (!haveUnrestricted(dent)) return null;
+  const level = Math.min(10, Math.max(1, +getProperty("seadentLevel")));
+  const prefix2 = [
+    "Mono",
+    "Bi",
+    "Tri",
+    "Qua",
+    "Penta",
+    "Hexa",
+    "Hepta",
+    "Octo",
+    "Nona",
+    "Deca"
+  ][level - 1];
+  const kills = +getProperty("seadentConstructKills");
+  const strikes = remainingUses("_seadentLightningUsed", 11);
+  const flooded = flag("_seadentWaveUsed");
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    Tile,
+    {
+      header: `${prefix2}dent of the Sea`,
+      linkedContent: dent,
+      href: inventoryLink("dent of the sea"),
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          flooded ? `Flooded ${getProperty("_seadentWaveZone")}` : "Flood a zone",
+          " ",
+          "for +30% item and Meat drops."
+        ] }),
+        strikes > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          plural(strikes, "lightning strike"),
+          " left. Banish all day and keep drops at the cost of a turn."
+        ] }),
+        !haveEquipped(dent) && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { equipItem: dent, children: [
+          "Equip the spear",
+          flooded && !have$b($effect`Fishy`) && " for Fishy",
+          "."
+        ] }),
+        kills < 100 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          kills,
+          "/100 constructs killed.",
+          " ",
+          plural((Math.floor(Math.sqrt(kills)) + 1) ** 2 - kills, "kill"),
+          " ",
+          "until the next upgrade."
+        ] })
+      ]
+    }
+  );
+}
+function PeridotOfPeril() {
+  const gem = Item.get("Peridot of Peril");
+  const { available: available2, equipped, gear, socketed } = gemstone(gem);
+  if (!available2) return null;
+  const used = new Set(getProperty("_perilLocations").split(",").map(Number));
+  const manor = !questPastStep("questL11Manor", 4) && !have$b($item`wine bomb`);
+  const ingredients2 = manor && !have$b($item`unstable fulminate`);
+  const targets = [
+    [
+      $location`Cobb's Knob Harem`,
+      "Knob Goblin Harem Girl",
+      !questFinished("questL05Goblin") && !haveOutfit("Knob Goblin Harem Girl Disguise")
+    ],
+    [
+      $location`The Defiled Niche`,
+      "dirty old lihc",
+      get$1("cyrptNicheEvilness") > 13
+    ],
+    [
+      $location`The Defiled Nook`,
+      "toothy sklelton",
+      get$1("cyrptNookEvilness") > 13
+    ],
+    [
+      $location`Twin Peak`,
+      "bearpig topiary animal",
+      get$1("twinPeakProgress") < 14
+    ],
+    [
+      $location`The Beanbat Chamber`,
+      "beanbat",
+      !questPastStep("questL10Garbage", 1) && !have$b($item`enchanted bean`)
+    ],
+    [
+      $location`The Penultimate Fantasy Airship`,
+      "quiet healer",
+      !questPastStep("questL10Garbage", 7)
+    ],
+    [
+      $location`The Hidden Temple`,
+      "baa-relief sheep",
+      get$1("lastTempleButtonsUnlock") < myAscensions() && !have$b($item`stone wool`)
+    ],
+    [
+      $location`The Haunted Library`,
+      "writing desk",
+      get$1("lastSecondFloorUnlock") < myAscensions() && get$1("writingDesksDefeated") < 5
+    ],
+    [
+      $location`The Haunted Bedroom`,
+      "animated ornate nightstand",
+      !questFinished("questM21Dance") && !have$b($item`Lady Spookyraven's finest gown`)
+    ],
+    [
+      $location`The Haunted Wine Cellar`,
+      "possessed wine rack",
+      ingredients2 && !have$b($item`bottle of Chateau de Vinegar`)
+    ],
+    [
+      $location`The Haunted Laundry Room`,
+      "cabinet of Dr. Limpieza",
+      ingredients2 && !have$b($item`blasting soda`)
+    ],
+    [
+      $location`The Haunted Boiler Room`,
+      "monstrous boiler",
+      manor && have$b($item`unstable fulminate`)
+    ],
+    [
+      $location`The Hidden Bowling Alley`,
+      "pygmy bowler",
+      get$1("hiddenBowlingAlleyProgress") < 6
+    ],
+    [
+      $location`The Hidden Hospital`,
+      "pygmy witch surgeon",
+      get$1("hiddenHospitalProgress") < 6
+    ],
+    [
+      $location`The Hidden Office Building`,
+      "pygmy witch accountant",
+      get$1("hiddenOfficeProgress") < 6
+    ],
+    [
+      $location`Inside the Palindome`,
+      "racecar Bob",
+      !questFinished("questL11Palindome")
+    ]
+  ];
+  const picks = targets.filter(
+    ([zone, , needed]) => needed && !used.has(zone.id) && canAdventure(zone)
+  );
+  if (!picks.length) return null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: gem, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { equipItem: gear, children: [
+      !equipped && `Equip ${gear.name}. `,
+      socketed && equipped && "In the Eternity Codpiece. ",
+      "Pick a monster once per zone today."
+    ] }),
+    picks.map(([zone, name]) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { href: parentPlaceLink(zone), children: [
+      name,
+      " (",
+      zone.identifierString,
+      ")"
+    ] }, zone.id))
+  ] });
+}
+function PrismaticBeret() {
+  const beret = Item.get("prismatic beret");
+  if (!haveUnrestricted(beret)) return null;
+  const busks = remainingUses("_beretBuskingUses", 5);
+  if (!busks) return null;
+  const hat = getPower(equippedItem($slot`hat`));
+  const pants = getPower(equippedItem($slot`pants`));
+  const power = getPower(equippedItem($slot`shirt`)) + (hat + pants) * (have$b($skill`Tao of the Terrapin`) ? 3 : 1) + (have$b($effect`Hammertime`) ? 3 * pants : 0);
+  const effects2 = remoteCall(
+    "beretBuskingEffects",
+    [],
+    {}
+  );
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: beret, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(busks, "busk"),
+      " left. Current outfit power ",
+      power,
+      "."
+    ] }),
+    !haveEquipped(beret) && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { equipItem: beret, children: "Equip the beret to busk." }),
+    haveUnrestricted($familiar`Mad Hatrack`) && equippedItem($slot`familiar`) !== beret && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Put the beret on a Mad Hatrack to vary your hat power." }),
+    Object.entries(effects2).map(([name, turns]) => {
+      if (name === "none") return /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        turns,
+        " Meat."
+      ] }, name);
+      const effect2 = Effect.get(name);
+      const bonuses = [
+        "Meat Drop",
+        "Item Drop",
+        "Initiative",
+        "Familiar Weight",
+        "Familiar Experience"
+      ].map((mod2) => [mod2, numericModifier(effect2, mod2)]).filter(([, value]) => value > 0).map(([mod2, value]) => `+${value} ${mod2}`);
+      if (name === "Dirty Pear") bonuses.push("double sleaze damage");
+      return /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { color: have$b(effect2) ? "fg.subtle" : void 0, children: [
+        decode_1(name),
+        " (",
+        plural(turns, "turn"),
+        ") ",
+        bonuses.join(", ")
+      ] }, name);
+    })
+  ] });
+}
+function zombieDropChance(item2, rate) {
+  const familiar = myFamiliar();
+  const gear = equippedItem($slot`familiar`);
+  const weight = familiarWeight(familiar) + numericModifier("Familiar Weight") - numericModifier(gear, "Familiar Weight");
+  const bonus = dropRateModifier(item2) - numericModifier(familiar, "Item Drop", weight, gear);
+  return clamp(Math.floor(rate * (1 + bonus / 100)), 0, 100);
+}
+function ShrunkenHead() {
+  const head = Item.get("shrunken head");
+  const hp = +getProperty("shrunkenHeadZombieHP");
+  const owned = haveUnrestricted(head);
+  const ready = owned && hp <= 0 && haveEquipped(head);
+  useNag(
+    () => ({
+      id: "throw-head",
+      priority: NagPriority.MID,
+      imageUrl: "/images/itemimages/shrunkenhead.gif",
+      node: ready && /* @__PURE__ */ jsxRuntimeExports.jsx(
+        Tile,
+        {
+          header: "Shrunken head equipped",
+          id: "throw-head",
+          linkedContent: head,
+          children: "Throw it at a monster to reanimate it for extra drops."
+        }
+      )
+    }),
+    [head, ready]
+  );
+  if (!owned && !(hp > 0 && flag("hasShrunkenHead"))) {
+    return null;
+  }
+  const name = getProperty("shrunkenHeadZombieMonster");
+  const zombie = Monster.get(/^\d+$/.test(name) ? Number(name) : name);
+  const drops = hp > 0 ? itemDropsArray(zombie).filter(
+    ({ type, rate }) => !/[npab]/.test(type) && rate > 0 && rate < 100
+  ) : [];
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: head, children: [
+    hp > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        decode_1(zombie.name),
+        " has ",
+        hp,
+        " HP left."
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: remoteCall("shrunkenHeadZombie", [zombie], []).join(
+        ", "
+      ) }),
+      drops.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        "Estimated drops on death —",
+        " ",
+        drops.map(
+          ({ drop, rate }) => `${decode_1(drop.name)} ${zombieDropChance(drop, rate)}% (${rate}% base)`
+        ).join(", "),
+        "."
+      ] })
+    ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { equipItem: head, children: [
+      haveEquipped(head) ? "Throw the head" : "Equip and throw the head",
+      " ",
+      "to reanimate a monster."
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("summary", { children: "Suggested targets by base drop rate" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "40% dairy goat or pygmy bowler. 25% baa-relief sheep. 20% pygmy janitor, spiny or toothy skeleton. 10% banshee librarian, mountain man or Smut Orc." })
+    ] })
+  ] });
+}
+function SkeletonOfCrimboPast() {
+  const skeleton = Familiar.get("Skeleton of Crimbo Past");
+  const owned = haveUnrestricted(skeleton);
+  const fights = remainingUses("_knuckleboneDrops", 100);
+  const rests = remainingUses("_knuckleboneRests", 5);
+  const active = owned && myFamiliar() === skeleton;
+  useNag(
+    () => ({
+      id: "knucklebones",
+      priority: NagPriority.LOW,
+      imageUrl: "/images/itemimages/skeletonocp.gif",
+      node: active && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        Tile,
+        {
+          header: "Knucklebone drops",
+          id: "knucklebones",
+          linkedContent: skeleton,
+          href: "/main.php?talktosocp=1",
+          children: [
+            fights === 0 ? "No more combat drops today." : `${plural(fights, "combat drop")} left.`,
+            " ",
+            plural(rests, "rest drop"),
+            " left."
+          ]
+        }
+      )
+    }),
+    [active, skeleton, fights, rests]
+  );
+  if (!owned) return null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    Tile,
+    {
+      linkedContent: skeleton,
+      href: active ? "/main.php?talktosocp=1" : "/familiar.php",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          plural(availableAmount(Item.get("knucklebone")), "knucklebone"),
+          " on hand."
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { color: fights === 0 ? "red.solid" : void 0, children: [
+          fights,
+          " combat drops and ",
+          rests,
+          " rest drops left."
+        ] }),
+        fights > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("summary", { children: "Drop chances by phylum" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "90% skeleton. 70% orc or pirate. 50% dude, elf or hobo." }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "30% beast, demon, goblin, humanoid or undead. 20% fish, penguin or weird. 10% construct or bug. Other phyla give none." })
+        ] })
+      ]
+    }
+  );
+}
+function ArchaeologistsSpade() {
+  const spade = Item.get("Archaeologist's Spade");
+  if (!haveUnrestricted(spade)) return null;
+  const digs = remainingUses("_archSpadeDigs", 11);
+  if (!digs) return null;
+  const ballroom = $location`The Haunted Ballroom`;
+  const garves = $location`The Unquiet Garves`;
+  const estimates = [
+    [
+      $location`The Haunted Kitchen`,
+      have$b($item`Spookyraven billiards room key`) || questFinished("questM20Necklace") ? 0 : Math.ceil(Math.max(0, 21 - get$1("manorDrawerCount")) / 4) + 1
+    ],
+    [ballroom, questPastStep("questL11Manor", 1) ? 0 : 5 - ballroom.turnsSpent],
+    [
+      $location`The Defiled Nook`,
+      usefulNookDigs(
+        get$1("cyrptNookEvilness"),
+        availableAmount($item`evil eye`),
+        digs
+      )
+    ],
+    [garves, questFinished("questL11Shen") ? 0 : 5 - garves.turnsSpent]
+  ];
+  const useful = estimates.filter(([, count]) => count > 0);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: spade, href: inventoryUseLink(spade), children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(digs, "dig"),
+      " left for free skeleton kills.",
+      " ",
+      useful.length > 0 && "Estimated useful digs by zone"
+    ] }),
+    useful.map(([zone, count]) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { href: parentPlaceLink(zone), children: [
+      zone.identifierString,
+      " — ",
+      Math.min(count, digs)
+    ] }, zone.identifierString)),
+    !get$1("shenInitiationDay") && !questFinished("questL11Shen") && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Start Shen on day 2 for Garves skeletons." })
+  ] });
+}
+function BaseballDiamond() {
+  const gem = Item.get("Baseball Diamond");
+  const { available: available2, equipped, gear, socketed } = gemstone(gem);
+  if (!available2) return null;
+  const innings = remainingUses("_baseballInnings", 3);
+  const team = getProperty("baseballTeam").split(",").map(Number).filter((id2) => id2 > 0);
+  const copies = +getProperty("_curveballFightsLeft");
+  const target = getProperty("_curveballMonster");
+  const tracked = getProperty("trackedMonsters").split(":");
+  const cheddar = tracked[tracked.indexOf("Baseball Diamond") - 1];
+  if (!innings && !(copies > 0 && target) && !cheddar) return null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    Tile,
+    {
+      linkedContent: gem,
+      href: equipped ? "/inventory.php?which=2" : inventoryLink(gear),
+      children: [
+        socketed && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "In the Eternity Codpiece." }),
+        innings > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { equipItem: gear, children: [
+            !equipped && `Equip ${gear.name}. `,
+            plural(innings, "inning"),
+            " left."
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: team.length < 9 ? `Recruit ${plural(9 - team.length, "more monster")} to play.` : "Ready to play. Keep curveball and scorcher targets near the end of the lineup." }),
+          team.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("summary", { children: [
+              "Lineup (",
+              team.length,
+              "/9)"
+            ] }),
+            team.map((id2, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+              i + 1,
+              ". ",
+              decode_1(Monster.get(id2).name)
+            ] }, i))
+          ] })
+        ] }),
+        copies > 0 && !!target && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          plural(copies, "free copy", "free copies"),
+          " of ",
+          target,
+          " left."
+        ] }),
+        cheddar && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          "Cheddarball tracks ",
+          cheddar,
+          "."
+        ] })
+      ]
+    }
+  );
+}
+function BlackRoseGarden() {
+  const rose = Item.get("black garden rose");
+  const pass = Item.get("pressed black garden rose");
+  const days = getCampground()["black garden rose"] ?? 0;
+  const visiting = flag("_blackRoseGardenToday");
+  const planted = days > 0 || Object.hasOwn(getCampground(), "black garden rose");
+  const access = canAccessGarden() && isUnrestricted(rose) && (planted || visiting || haveUnrestricted(pass));
+  const chunk2 = Item.get("statuary chunk");
+  const { chunks, ready, craftable, needed } = currentTombstones();
+  if (!access && !chunks) return null;
+  const pentacles = availableAmount(Item.get("black rose pentacle"));
+  const keys = availableAmount(Item.get("black thorn key"));
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    Tile,
+    {
+      header: "Black Rose Garden",
+      linkedContent: rose,
+      linkHide: true,
+      href: !access ? inventoryLink(chunk2) : planted || visiting ? "/campground.php?action=rosegarden" : inventoryLink(pass),
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { href: chunks ? inventoryLink(chunk2) : void 0, children: [
+          plural(chunks, "statuary chunk"),
+          ". ",
+          ready,
+          " partial tombstones ready and",
+          " ",
+          craftable,
+          " craftable for free kills."
+        ] }),
+        needed > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          "Use three chunks per tombstone. ",
+          needed,
+          " more chunks to reach the daily limit."
+        ] }),
+        access && /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+          planted && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+            plural(days, "day"),
+            " of growth.",
+            " ",
+            days > 0 && `The maze starts today with ${days + 1} free fights.`
+          ] }),
+          visiting && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Day pass active." }),
+          !visiting && haveUnrestricted(pass) && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { href: inventoryLink(pass), children: "A pressed rose opens a separate maze for the day." }),
+          flag("_blackRoseGardenReset") && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "The maze resets at rollover." }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Press Tab in the maze to see available encounters." }),
+          pentacles > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Trade a pentacle at the fountain for Lucky! and 50 turns of +5 familiar weight and XP." }) : /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "The fountain offers +50% initiative for 1,000 Meat or +50 HP and +25 MP for 1 Meat." }),
+          keys > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+            plural(keys, "black thorn key"),
+            " for locked chests."
+          ] })
+        ] })
+      ]
+    }
+  );
+}
+const mixers = [
+  ["bat hat", "5 adventures"],
+  ["dripping meat staff", "4 adventures"],
+  ["yam", "4 adventures"],
+  ["meat shield", "4 adventures"],
+  ["dripping meat crossbow", "+5 familiar XP for 60 turns"],
+  ["bar whip", "+5 familiar XP for 20 turns"],
+  ["green pixel potion", "+50% items for 20 turns"],
+  ["scrumptious reagent", "+100% initiative for 20 turns"],
+  ["porquoise", "+5 cold resistance for 60 turns"]
+];
+function CupOf13s() {
+  const cup = Item.get("Cup of 13s");
+  if (!haveUnrestricted(cup)) return null;
+  const jewels = +getProperty("_cupOf13sJewels");
+  const drops = +getProperty("_cupOf13sDrops");
+  const fights = cupFights(+getProperty("_cupOf13sCharges"), drops);
+  const held = mixers.filter(([name]) => itemAmount(Item.get(name)) > 0);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: cup, href: inventoryLink(cup), children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { equipItem: cup, children: [
+      !haveEquipped(cup) && "Equip the cup. ",
+      plural(drops, "booze drop"),
+      " today. Next in about",
+      " ",
+      plural(fights, "combat"),
+      "."
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { color: jewels ? void 0 : "orange.solid", children: [
+      jewels,
+      "/13 adventures left from mixing.",
+      " ",
+      jewels === 0 && "Further drinks only grant buffs and stats."
+    ] }),
+    myInebriety() < inebrietyLimit() && /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Mix three items for one drunkenness. Ode gives no extra turns." }),
+      held.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("summary", { children: "Useful ingredients in inventory" }),
+        held.map(([item2, bonus]) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          item2,
+          " — ",
+          bonus
+        ] }, item2))
+      ] })
+    ] })
+  ] });
+}
+function EternityCodpiece() {
+  const codpiece = Item.get("The Eternity Codpiece");
+  if (!haveUnrestricted(codpiece)) return null;
+  const gems = codpieceGems().filter((item2) => item2.id > 0);
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(Tile, { linkedContent: codpiece, href: inventoryLink(codpiece), children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+    gems.length,
+    "/5 sockets filled.",
+    " ",
+    gems.map((item2) => decode_1(item2.name)).join(", ")
+  ] }) });
+}
+const skills$1 = [
+  ["Kill", "BOOM", "Instakill for about 150 substats"],
+  ["Banish", "GONE", "50-turn banish costing a turn and drops"],
+  ["Stun", "STUN", "Stun a monster"],
+  ["Pals", "BUDS", "+5 familiar weight and +1 familiar XP for 25 turns"],
+  ["Buff", "BUFF", "Gain a 25-turn buff"],
+  ["Luck", "LUCK", "Gain Lucky!"]
+];
+const tapeTargets = [
+  "elegant animated nightstand, tektite, pygmy witch nurse or The Frattlesnake",
+  "bar, oil cartel, tomb rat king or mountain man",
+  "War Hippy Baker, War Hippy Naturopathic Homeopath or Black Crayon Spiraling Shape",
+  "met, Foodie Giant, red skeleton or tomb servant"
+];
+function Heartstone() {
+  const gem = Item.get("Heartstone");
+  const { available: available2, equipped, gear, socketed } = gemstone(gem);
+  if (!available2) return null;
+  const letters = getProperty("heartstoneLetters").toUpperCase();
+  const progress = letters.length >= 4 ? "" : letters;
+  const locked = skills$1.filter(([key]) => !flag(`heartstone${key}Unlocked`));
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: gem, children: [
+    socketed && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "In the Eternity Codpiece." }),
+    !equipped && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { equipItem: gear, children: [
+      "Equip ",
+      gear.name,
+      " to steal hearts."
+    ] }),
+    letters && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Letters collected — ",
+      letters
+    ] }),
+    "TAPE".startsWith(progress) && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Spell TAPE. For ",
+      "TAPE"[progress.length],
+      ", try",
+      " ",
+      tapeTargets[progress.length],
+      "."
+    ] }),
+    locked.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Spell to unlock — ",
+      locked.map(([, word]) => word).join(", "),
+      "."
+    ] }),
+    skills$1.filter((skill2) => !locked.includes(skill2)).map(([key, word, description]) => {
+      const property = `_heartstone${key}Used`;
+      const left = key === "Luck" ? Number(!flag(property)) : remainingUses(property, 5);
+      return left > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        word,
+        " (",
+        left,
+        ") — ",
+        description,
+        "."
+      ] }, key) : null;
+    })
+  ] });
+}
+function replacement(zone, prefix2) {
+  return remoteCall(
+    "hellsBellsDemonReplacement",
+    [zone, `${prefix2}001`],
+    Monster.none
+  );
+}
+function BellOptimizer({ zone, current, free, cooldown }) {
+  const [prefix2, setPrefix] = reactExports.useState(familiarXP);
+  const [suffix, setSuffix] = reactExports.useState(() => {
+    const active = current.slice(4);
+    return bellSetting(current) && active !== "000" ? active : free > 0 ? "010" : "011";
+  });
+  const groups = bellTargets((prefix22) => replacement(zone, prefix22));
+  const selected = groups.find(
+    (group2) => group2.options.some((option) => option.bits === prefix2)
+  );
+  const passive = bellPassives.find((option) => option.bits === prefix2);
+  const demon = bellDemons.find((option) => option.bits === suffix);
+  if (!groups.length) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "No replacement targets found yet for ",
+      zone.identifierString,
+      "."
+    ] });
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Stack, { gap: 2, mt: 1, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Pick a passive under the monster you want to replace." }),
+    groups.map(({ name, options }) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Box, { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { fontWeight: "bold", children: decode_1(name) }),
+      options.map((option) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        Box,
+        {
+          as: "button",
+          display: "block",
+          textAlign: "left",
+          cursor: "pointer",
+          w: "full",
+          py: 0.5,
+          px: 1,
+          borderRadius: "sm",
+          "aria-pressed": option.bits === prefix2,
+          bg: option.bits === familiarXP ? "yellow.subtle" : void 0,
+          color: option.bits === familiarXP ? "yellow.fg" : void 0,
+          fontWeight: option.bits === familiarXP ? "bold" : void 0,
+          _hover: { textDecoration: "underline" },
+          onClick: () => setPrefix(option.bits),
+          children: [
+            option.bits === prefix2 ? "●" : "○",
+            " ",
+            option.bits,
+            " ",
+            option.label,
+            current.startsWith(option.bits) ? " (current)" : ""
+          ]
+        },
+        option.bits
+      ))
+    ] }, options[0].bits)),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(NativeSelectRoot, { size: "xs", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        NativeSelectField,
+        {
+          "aria-label": "Demon to summon",
+          value: suffix,
+          onChange: (event) => setSuffix(event.target.value),
+          children: bellDemons.slice(1).map((option) => /* @__PURE__ */ jsxRuntimeExports.jsxs("option", { value: option.bits, children: [
+            option.bits,
+            " — ",
+            option.label
+          ] }, option.bits))
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(NativeSelectIndicator, {})
+    ] }),
+    selected && passive && demon && /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        decode_1(selected.name),
+        " → ",
+        demon.label,
+        " demon with ",
+        passive.label,
+        "."
+      ] }),
+      suffix === "010" && !free && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { color: "orange.fg", children: "Vibrating demons now cost a turn." }),
+      prefix2 + suffix === current ? /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        "Already tuned to ",
+        current,
+        "."
+      ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx(
+        AsyncButton,
+        {
+          disabled: !bellSetting(current) || (cooldown ?? 0) > 0,
+          command: `hellsbells ${passive.command} ${demon.command}`,
+          children: `Apply ${prefix2}${suffix}${cooldown ? ` (wait ${plural(cooldown, "turn")})` : ""}`
+        }
+      )
+    ] })
+  ] });
+}
+function ChoirPreview({ zone, current, free, cooldown }) {
+  const [open, setOpen] = reactExports.useState(false);
+  const xpTarget = zone.id > 0 ? replacement(zone, familiarXP) : null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      Line,
+      {
+        bg: "yellow.subtle",
+        color: "yellow.fg",
+        fontWeight: "bold",
+        px: 1,
+        borderRadius: "sm",
+        children: [
+          "1001 · +1 familiar XP",
+          xpTarget && xpTarget.id > 0 && ` · replaces ${decode_1(xpTarget.name)} with a demon enabled`
+        ]
+      }
+    ),
+    zone.id <= 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Choose an adventure zone to preview replacements." }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { onToggle: (event) => setOpen(event.currentTarget.open), children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("summary", { style: { cursor: "pointer" }, children: [
+        "Optimize bells for ",
+        zone.identifierString
+      ] }),
+      open && /* @__PURE__ */ jsxRuntimeExports.jsx(
+        BellOptimizer,
+        {
+          zone,
+          current,
+          free,
+          cooldown
+        },
+        zone.id
+      )
+    ] })
+  ] });
+}
+function HellsBellChoir() {
+  const choir = Item.get("Hell's Bell Choir");
+  if (!isNormalCampgroundPath() || !haveUnrestricted(choir)) return null;
+  if (!choirInstalled()) {
+    return get$1("_workshedItemUsed") ? null : /* @__PURE__ */ jsxRuntimeExports.jsx(Tile, { linkedContent: choir, href: inventoryLink(choir), children: /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Install in the workshed to replace natural encounters with demons." }) });
+  }
+  const player = myId();
+  const ascension = myAscensions();
+  if (!player) return null;
+  const key = `yorick-choir-${player}-${ascension}`;
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(InstalledChoir, { storageKey: key, choir }, key);
+}
+function InstalledChoir({
+  storageKey,
+  choir
+}) {
+  const [saved, setSaved] = useLocalStorage(storageKey, "");
+  const turn = myTurncount();
+  const running = inRun();
+  const bits = getProperty("hellsBellChoirBells");
+  const setting = bellSetting(bits);
+  const { record, remaining } = bellCooldown(saved, bits, turn);
+  const cooldown = running ? remaining : 0;
+  reactExports.useEffect(() => {
+    if (running && saved !== record) setSaved(record);
+  }, [running, saved, record, setSaved]);
+  const demons = remainingUses("_hellsBellChoirDemonsDefeated", 66);
+  const free = vibratingFights();
+  const zone = myLocation();
+  const target = setting && setting.demon !== "No demon" && demons && zone.id > 0 ? replacement(zone, bits.slice(0, 4)) : null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: choir, href: "/campground.php?action=workshed", children: [
+    setting && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      bits,
+      " — ",
+      setting.passive,
+      ", ",
+      setting.demon,
+      "."
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(demons, "replacement"),
+      " and",
+      " ",
+      plural(free, "free vibrating demon fight"),
+      " left."
+    ] }),
+    target && target.id > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Replaces ",
+      decode_1(target.name),
+      " in ",
+      zone.identifierString,
+      " on natural encounters only."
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { "aria-live": "polite", color: cooldown ? "orange.fg" : void 0, children: cooldown === null ? "Last retune unknown." : cooldown > 0 ? `Retune in ${plural(cooldown, "turn")} (turn ${turn + cooldown}).` : "Ready to retune." }),
+    running && setting && /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("summary", { style: { cursor: "pointer" }, children: "Sync cooldown" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Yorick tracks changes it sees. If the timer differs in the workshed, set the remaining turns here." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(NativeSelectRoot, { size: "xs", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          NativeSelectField,
+          {
+            "aria-label": "Turns until retuning",
+            value: cooldown ?? "",
+            onChange: (event) => setSaved(`${bits}:${turn + Number(event.target.value)}`),
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: "", disabled: true, children: "Choose remaining turns" }),
+              Array.from({ length: retuneInterval + 1 }, (_, n2) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: n2, children: n2 ? plural(n2, "turn") : "Ready now" }, n2))
+            ]
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(NativeSelectIndicator, {})
+      ] })
+    ] }),
+    demons > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx(
+      ChoirPreview,
+      {
+        zone,
+        current: bits,
+        free,
+        cooldown
+      }
+    ) : /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { bg: "yellow.subtle", color: "yellow.fg", fontWeight: "bold", children: "1001 · +1 familiar XP" }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("summary", { children: "Useful bell settings" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "End with 000 to disable replacements." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "010 — vibrating for free fights. 011 — collector for other monsters’ drops in the zone." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "001 — knife-faced for scaling stats. 100 — boozehound for booze. 101 — abdominous for food." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "110 — overdressed for familiar XP gear. 111 — attentive for the sunglasses case." })
+    ] })
+  ] });
+}
+const assets = [
+  ["toxic asset", "forces all drops next fight"],
+  ["liquid asset", "grants a monster replacement"],
+  ["intangible asset", "converts Meat drops to stats"]
+];
+function InterestingCoin() {
+  const coin = Item.get("Interesting Coin");
+  const count = availableAmount(coin);
+  if (!isUnrestricted(coin) || !count && !flag("hasInterestingCoin")) {
+    return null;
+  }
+  const charges = +getProperty("exerciseLiquidityCharges");
+  const room = spleenLimit() - mySpleenUse();
+  const stock = assets.map(([name, benefit]) => ({
+    name,
+    benefit,
+    left: remainingUses(`_itemBoughtPerDay${Item.get(name).id}`, 3)
+  })).filter(({ left }) => left > 0);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: coin, href: "/shop.php?whichshop=interesting", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(count, "coin"),
+      " on hand. +",
+      coinInterest(count),
+      " at rollover at this balance."
+    ] }),
+    coinKill() && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { color: "blue.solid", children: "Flip a coin in combat for a free kill before spending it. You keep the coin." }),
+    charges > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(charges, "Exercise Liquidity cast"),
+      " to replace a monster."
+    ] }),
+    count === 1 && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Keep the last coin overnight to earn three instead of one." }),
+    count > 0 && room > 0 && stock.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("summary", { children: "Assets for one coin and one spleen each" }),
+      stock.map(({ name, benefit, left }) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        name,
+        " (",
+        left,
+        " in stock) — ",
+        benefit,
+        "."
+      ] }, name))
+    ] }),
+    count >= 3 && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Homeowner's loam grows your garden one day. Prices start at three coins." }),
+    count >= 4 && remainingUses("_itemBoughtPerDay12308", 3) > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Savings bondo gives four free crafts for four coins." })
+  ] });
+}
+const effects$1 = {
+  indoor: [
+    "10–20 damage per round",
+    "40% less damage taken",
+    "Banish in this zone",
+    "Spooky damage each round",
+    "Bridge parts",
+    "+50% initiative"
+  ],
+  outdoor: [
+    "Weaken by 30%",
+    "−5% combat",
+    "−25% monster HP",
+    "Occasional entangle",
+    "Sleaze damage each round",
+    "+30% item drops"
+  ],
+  underground: [
+    "+15% stat gains",
+    "+100% attributes",
+    "Fruit drops",
+    "4× target frequency",
+    "Recover HP and MP",
+    "Stun for three rounds"
+  ],
+  underwater: [
+    "10–20% damage each round",
+    "Sea fruit drops",
+    "−10% combat",
+    "Banish in this zone",
+    "Attract sea cows",
+    "−30% pressure"
+  ]
+};
+const skills = [
+  "Dissonant / Irritating Riff",
+  "Cadenza / Badenza",
+  "Accordion Bash / Shove",
+  "Concerto / Chiasso de los Muertos",
+  "Bawdy / Juvenile Refrain",
+  "Cone / Line of Zydeco"
+];
+function LegendaryAcorndion() {
+  const accordion = Item.get("legendary acorndion");
+  if (!haveUnrestricted(accordion)) return null;
+  const left = remainingUses("_legendaryAcornsUsed", 12);
+  const zone = myLocation();
+  const counts = acornMap(getProperty("_legendaryAcornZonesToday"));
+  const planted = acornMap(getProperty("legendaryAcornsPlanted"));
+  const slots = Math.max(0, 3 - Number(counts.get(zone.identifierString) ?? 0));
+  const chance = remainingUses("_legendaryAcornBridgeParts", 10) * 5;
+  const { lumberNeeded, fastenersNeeded } = bridgeItemsNeeded();
+  const environment = getProperty("_seadentWaveZone") === zone.identifierString ? "underwater" : zone.environment;
+  const local = environment === "none" || environment === "unknown" ? void 0 : effects$1[environment];
+  const banished = acornMap(getProperty("legendaryAcornBanishes")).get(
+    String(zone.id)
+  );
+  const tracked = acornMap(getProperty("legendaryAcornFungalReplicas")).get(
+    String(zone.id)
+  );
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: accordion, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(left, "acorn"),
+      " left today. Up to three per zone."
+    ] }),
+    left > 0 && !haveEquipped(accordion) && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { equipItem: accordion, children: "Equip the acorndion to plant with combat skills." }),
+    local && /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        zone.identifierString,
+        " —",
+        " ",
+        plural(Math.min(left, slots), "planting"),
+        " available."
+      ] }),
+      banished && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        "Banished here —",
+        " ",
+        banished.split(",").map((id2) => decode_1(Monster.get(+id2).name)).join(", "),
+        "."
+      ] }),
+      tracked && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        "Tracking ",
+        decode_1(Monster.get(+tracked).name),
+        " here."
+      ] })
+    ] }),
+    chance > 0 && lumberNeeded + fastenersNeeded > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Plant Bawdy or Juvenile Refrain indoors for a ",
+      chance,
+      "% chance of lumber and a fastener after each fight."
+    ] }),
+    left > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("summary", { children: "Planting effects by zone type" }),
+      Object.entries(effects$1).sort(
+        ([a], [b2]) => Number(b2 === environment) - Number(a === environment)
+      ).map(([type, choices]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("summary", { children: type }),
+        choices.map((choice, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          skills[i],
+          " — ",
+          choice,
+          "."
+        ] }, i))
+      ] }, type))
+    ] }),
+    planted.size > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("summary", { children: [
+        "Active zones (",
+        planted.size,
+        ")"
+      ] }),
+      Array.from(planted, ([place, bonuses]) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        place,
+        " —",
+        " ",
+        bonuses.toLowerCase().replaceAll("_", " ").replaceAll(",", ", "),
+        "."
+      ] }, place))
+    ] })
+  ] });
+}
+const ingredients = [
+  "can of tuna",
+  "alien salad",
+  "ratbatatouille",
+  "spicy onigiri",
+  "haunted crudit&eacute;s",
+  "sauced mutton",
+  "hot honey ant",
+  "tomb aspic",
+  "later tots"
+];
+function LegendaryPastaWand() {
+  const wand = Item.get("legendary pasta wand");
+  if (!haveUnrestricted(wand)) return null;
+  const thrall = myThrall();
+  const free = remainingUses("_legendaryPastaWandCrafting", 5);
+  const noodles = availableAmount(Item.get("legendary noodles"));
+  const mastery = have$b($skill`Pastamastery`);
+  const summon = mastery ? get$1("noodleSummons") < 3 : !flag("_legendaryPastaWaveCast");
+  const held = ingredients.filter((name) => have$b(Item.get(name))).map((name) => decode_1(name));
+  const combat = +getProperty("legendaryNoodlesAmygdala");
+  const skin = +getProperty("legendaryNoodlesSkin");
+  const stomach = +getProperty("legendaryNoodlesStomach");
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: wand, href: "/craft.php?mode=cook", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(free, "free cook"),
+      " left. ",
+      plural(noodles, "bundle"),
+      " of legendary noodles."
+    ] }),
+    summon && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { href: "/skillz.php", children: [
+      "Cast ",
+      mastery ? "Pastamastery" : "Wave your Pasta Wand",
+      " to summon noodles."
+    ] }),
+    held.length > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Cook with ",
+      held.join(", "),
+      "."
+    ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Look for hot honey ants in the Desert or haunted crudités in the Defiled Nook." }),
+    combat > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { color: "blue.solid", children: [
+      plural(combat, "forced combat"),
+      " left where possible."
+    ] }),
+    skin > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Damage protection for ",
+      plural(skin, "more fight"),
+      "."
+    ] }),
+    stomach > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Double effect duration on ",
+      plural(stomach, "more food"),
+      "."
+    ] }),
+    !questFinished("questL08Trapper") && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Force five combats to hunt ninja snowman assassins." }),
+    !flag("_legendaryNoodlesSpleen") && mySpleenUse() < spleenLimit() && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Trade one fullness for one spleen once today." }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Other meal options include 50 familiar XP or protection for five fights." }),
+    thrall.id > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      thrall.identifierString,
+      " is level ",
+      thrall.level,
+      ".",
+      " ",
+      thrall.level < 11 ? "Equip the wand for extra thrall XP and level 11 perks." : thrall.currentModifiers
+    ] }),
+    thrall.level >= 11 && thrall.identifierString === "Vermincelli" && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(
+        remainingUses("_legendaryVermincelliFreeRats", 3),
+        "free rat fight"
+      ),
+      " ",
+      "left."
+    ] }),
+    thrall.level >= 11 && thrall.identifierString === "Spice Ghost" && !flag("_legendarySpiceGhostFood") && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "+2 adventures from the next food." }),
+    thrall.level >= 11 && thrall.identifierString === "Lasagmbie" && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(remainingUses("_legendaryLasagmbieMana", 11), "MP refill"),
+      " ",
+      "left."
+    ] })
+  ] });
+}
+function LegendarySealClubbingClub() {
+  const club = Item.get("legendary seal-clubbing club");
+  const owned = haveUnrestricted(club);
+  const monster = getProperty("clubEmNextWeekMonster");
+  const turn = +getProperty("clubEmNextWeekMonsterTurn");
+  const wait = Math.max(0, turn + 8 - totalTurnsPlayed());
+  const pending = owned && !!monster && monster !== "none" && turn >= 0;
+  useNag(
+    () => ({
+      id: "club-wanderer",
+      priority: NagPriority.IMMEDIATE,
+      imageUrl: "/images/itemimages/leg_club.gif",
+      node: pending && wait <= 1 && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        Tile,
+        {
+          header: "Club 'Em Into Next Week",
+          linkedContent: club,
+          id: "club-wanderer-alert",
+          children: [
+            monster,
+            " can wander ",
+            wait ? "after one more adventure" : "now",
+            "."
+          ]
+        }
+      )
+    }),
+    [club, monster, pending, wait]
+  );
+  if (!owned) return null;
+  const field = remainingUses("_clubEmBattlefieldUsed", 5);
+  const next2 = remainingUses("_clubEmNextWeekUsed", 5);
+  const back = remainingUses("_clubEmTimeUsed", 5);
+  if (!field && !next2 && !back && !pending) return null;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: club, children: [
+    pending && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      monster,
+      " returns ",
+      wait ? `in ${plural(wait, "turn")}` : "now",
+      "."
+    ] }),
+    !haveEquipped(club) && field + next2 + back > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { equipItem: club, children: "Equip the club for skills." }),
+    field > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Across the Battlefield (",
+      field,
+      ") forces encounters."
+    ] }),
+    next2 > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Into Next Week (",
+      next2,
+      ") brings a monster back as a wanderer."
+    ] }),
+    back > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Back in Time (",
+      back,
+      ") kills for free without drops."
+    ] })
+  ] });
+}
+const blessings = [
+  ["Hot", "initiative and hot damage"],
+  ["Cold", "Muscle and HP regen"],
+  ["Spooky", "Mysticality and MP regen"],
+  ["Stench", "fewer combats and stench resistance"],
+  ["Sleaze", "Moxie and Meat drops"],
+  ["Physical", "stats and damage reduction"]
+];
+function MeatShieldMaiden() {
+  const maiden = Familiar.get("Meat Shield Maiden");
+  if (!haveUnrestricted(maiden)) return null;
+  const active = myFamiliar() === maiden;
+  const tenderizer = Item.get("can of shield tenderizer");
+  const song2 = haveEffect(Effect.get("Singing of your Prowess"));
+  const unused = blessings.filter(
+    ([element]) => !flag(`_blessingShield${element}Received`)
+  );
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: maiden, children: [
+    !active && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { takeFamiliar: maiden, children: "Take the Maiden for Meat and postcombat stats." }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { href: active && !song2 ? "/skillz.php" : void 0, children: [
+      song2 ? `${plural(song2, "turn")} of Singing of your Prowess` : "Sing for 50 MP to get 25 turns of Prowess",
+      ". +20% ML while the Maiden is active."
+    ] }),
+    unused.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "“Protect me!” forces a maximum hit. Survive it for a 50-turn blessing, once per element per day." }),
+      haveUnrestricted(tenderizer) && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        familiarEquippedEquipment(maiden) === tenderizer ? "Tenderizer equipped" : "Equip the tenderizer",
+        " ",
+        "for one extra tier."
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("summary", { children: [
+          plural(unused.length, "blessing"),
+          " available"
+        ] }),
+        unused.map(([element, buff]) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          element === "Physical" ? "Non-elemental" : element,
+          " — ",
+          buff,
+          "."
+        ] }, element)),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Higher tiers start at 9, 36, 81 and 144 damage." })
+      ] })
+    ] }),
+    unused.length < 6 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Used today —",
+      " ",
+      blessings.filter((b2) => !unused.includes(b2)).map(
+        ([element]) => `${element} tier ${getProperty(`blessingShield${element}Tier`)}`
+      ).join(", "),
+      "."
+    ] })
+  ] });
+}
+function PortableLaughingStock() {
+  const stock = Item.get("Portable Laughing Stock");
+  if (!haveUnrestricted(stock)) return null;
+  const fights = +getProperty("_laughingStockCharges");
+  const fruit = +getProperty("_laughingStockFruitDropped");
+  const predictions = myDaycount() <= 4 ? remoteCall(
+    "portableLaughingStockDrops",
+    [fights + 40],
+    {}
+  ) : {};
+  const upcoming = Object.entries(predictions).filter(([n2]) => +n2 > fights).slice(0, 4);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: stock, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { equipItem: stock, children: [
+      !haveEquipped(stock) && "Equip for fruit. ",
+      fruit,
+      " fruit in ",
+      plural(fights, "combat"),
+      " today."
+    ] }),
+    upcoming.map(([n2, item2]) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      decode_1(item2.name),
+      " in ",
+      plural(+n2 - fights, "combat"),
+      "."
+    ] }, n2)),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Taunt your foe to stagger and delevel by 20%." }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("summary", { children: "Special fruit bonuses" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Antique watermelon boosts HP and weapon damage. Quince boosts MP and spell damage. Classic banana improves ranged damage and damage reduction." })
+    ] })
+  ] });
+}
+function SwordOfSWords() {
+  const sword = Familiar.get("Sword of S Words");
+  if (!haveUnrestricted(sword)) return null;
+  const left = remainingUses("_swordOfSWordsKills", 100);
+  const changes = remainingUses("_swordOfSWordsMonsterChanged", 3);
+  const target = +getProperty("swordOfSWordsMonster");
+  const monster = target > 0 ? Monster.get(target) : null;
+  const active = myFamiliar() === sword;
+  const { fastenersNeeded, lumberNeeded } = bridgeItemsNeeded();
+  const { needed } = currentTombstones();
+  const bricks = 13 - get$1("_shadowBricksUsed") - availableAmount($item`shadow brick`);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: sword, children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      plural(left, "drop replacement"),
+      " and",
+      " ",
+      plural(changes, "target change"),
+      " left today."
+    ] }),
+    monster && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Stored target — ",
+      decode_1(monster.name),
+      ". Carries over at rollover."
+    ] }),
+    monster && left > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        Line,
+        {
+          takeFamiliar: sword,
+          color: active ? "orange.solid" : void 0,
+          children: active ? "Normal drops are replaced. Use “stop killing those guys” to clear the target." : "Take the sword to replace normal drops."
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("summary", { children: "Estimated drops with current bonuses" }),
+        itemDropsArray(monster).filter(({ type, rate }) => rate > 0 && !/[pab]/.test(type)).map(({ drop, rate }, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+          decode_1(drop.name),
+          " —",
+          " ",
+          Math.min(
+            100,
+            rate * (1 + dropRateModifier(drop) / 100)
+          ).toFixed(1),
+          "%"
+        ] }, i))
+      ] })
+    ] }),
+    changes > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { takeFamiliar: sword, children: "Use “kill a lot of these guys” in combat to store a target." }),
+    changes > 0 && left > 0 && needed > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Target a garden statue or rose garden gnome for",
+      " ",
+      plural(needed, "statuary chunk"),
+      " toward today's free kills."
+    ] }),
+    changes > 0 && left > 0 && bricks > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Target a shadow slab for up to",
+      " ",
+      plural(bricks, "more usable shadow brick"),
+      " today."
+    ] }),
+    changes > 0 && left > 0 && lumberNeeded + fastenersNeeded > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "Target a Smut Orc for bridge materials. Still need ",
+      lumberNeeded,
+      " ",
+      "lumber and ",
+      fastenersNeeded,
+      " fasteners."
+    ] })
+  ] });
+}
 const MOON_SIGN_ID_LOOKUP = {
   "": 0,
   None: 0,
@@ -49924,6 +51794,31 @@ const ResourceSection = () => /* @__PURE__ */ jsxRuntimeExports.jsx(
       CyberRealm,
       McHugeLargeDuffelBag,
       Leprecondo,
+      AlliedRadioBackpack,
+      AprilShowerThoughts,
+      BloodCubicZirconia,
+      CoolerYeti,
+      MobiusRing,
+      Monodent,
+      PeridotOfPeril,
+      PrismaticBeret,
+      ShrunkenHead,
+      SkeletonOfCrimboPast,
+      /* 2026 */
+      ArchaeologistsSpade,
+      BaseballDiamond,
+      EternityCodpiece,
+      Heartstone,
+      LegendarySealClubbingClub,
+      LegendaryPastaWand,
+      SwordOfSWords,
+      CupOf13s,
+      PortableLaughingStock,
+      InterestingCoin,
+      MeatShieldMaiden,
+      BlackRoseGarden,
+      LegendaryAcorndion,
+      HellsBellChoir,
       /* Nags only */
       BeatenUp,
       AvantGuard,
@@ -50117,6 +52012,7 @@ const effects = [
   "Red Door Syndrome",
   "Sewer-Drenched",
   "Shadow Affinity",
+  "Singing of your Prowess",
   "Sinuses For Miles",
   "Spectacle Moustache",
   "Staying Frosty",
@@ -50130,13 +52026,26 @@ const items = [
   "2002 Mr. Store Catalog",
   "A Guide to Burning Leaves",
   "A-Boo clue",
+  "alien salad",
+  "Allied Radio Backpack",
+  "April Shower Thoughts shield",
   "Apriling band helmet",
   "Apriling band piccolo",
   "Apriling band quad tom",
   "Apriling band saxophone",
   "Apriling band tuba",
+  "Archaeologist's Spade",
+  "bar whip",
+  "Baseball Diamond",
+  "bat hat",
+  "black garden rose",
+  "black rose pentacle",
+  "black thorn key",
+  "blood cubic zirconia",
   "Boris's bread",
   "Bowl of Scorpions",
+  "can of shield tenderizer",
+  "can of tuna",
   "CSA all-purpose soap",
   "Cargo Cultist Shorts",
   "Catherine Wheel",
@@ -50144,28 +52053,47 @@ const items = [
   "Clan VIP Lounge key",
   "Copperhead Charm",
   "Copperhead Charm (rampant)",
+  "Cup of 13s",
   "Daily Affirmation: Always be Collecting",
   "Daylight Shavings Helmet",
+  "dripping meat crossbow",
+  "dripping meat staff",
   "Duskwalker syringe",
   "Everfull Dart Holster",
   "Flash Liquidizer Ultra Dousing Accessory",
   "Fourth of May Cosplay Saber",
+  "glob of wet paper",
+  "green pixel potion",
+  "haunted crudit&eacute;s",
+  "Heartstone",
+  "Hell's Bell Choir",
+  "hot honey ant",
+  "intangible asset",
+  "Interesting Coin",
   "June cleaver",
   "Jurassic Parka",
   "Knob Goblin Encryption Key",
   "Knob Goblin harem pants",
   "Knob Goblin harem veil",
   "Knob Goblin perfume",
+  "knucklebone",
   "Kremlin's Greatest Briefcase",
+  "later tots",
   "LED candle",
   "Lady Spookyraven's dancing shoes",
   "Lady Spookyraven's finest gown",
   "Lady Spookyraven's powder puff",
+  "legendary acorndion",
+  "legendary noodles",
+  "legendary pasta wand",
+  "legendary seal-clubbing club",
   "Letter from Carrie Bradshaw",
   "Lil' Doctor™ bag",
+  "liquid asset",
   "Loathing Idol Microphone",
   "Lord Spookyraven's spectacles",
   "Louder Than Bomb",
+  "M&ouml;bius ring",
   "MayDay™ supply package",
   "Mayam Calendar",
   "McClusky file (complete)",
@@ -50174,31 +52102,49 @@ const items = [
   "McClusky file (page 3)",
   "McClusky file (page 4)",
   "McClusky file (page 5)",
+  "meat shield",
   "Mega Gem",
   "Mick's IcyVapoHotness Inhaler",
   "Mohawk wig",
+  "Monodent of the Sea",
   "Neverending Party invitation envelope",
+  "partial tombstone",
+  "Peridot of Peril",
+  "porquoise",
+  "Portable Laughing Stock",
   "Powerful Glove",
+  "pressed black garden rose",
+  "prismatic beret",
+  "ratbatatouille",
   "Red Zeppelin ticket",
   "Replica 2002 Mr. Store Catalog",
   "Richard's star key",
   "Roman Candelabra",
   "Rufus's shadow lodestone",
   "S.I.T. Course Completion Certificate",
+  "sauced mutton",
+  "scrumptious reagent",
   "Shore Inc. Ship Trip Scrip",
+  "shrunken head",
   "Sneaky Pete's leather jacket (collar popped)",
   "Space Tours Tripple",
+  "spicy onigiri",
   "Spooky VHS Tape",
   "Spookyraven billiards room key",
   "St. Sneaky Pete's Whey",
   "Staff of Ed, almost",
+  "statuary chunk",
   "Talisman o' Namsilat",
+  "The Eternity Codpiece",
   "The Inquisitor's unidentifiable object",
+  "tomb aspic",
+  "toxic asset",
   "UV-resistant compass",
   "Vegetable of Jarlsberg",
   "Wand of Nagamar",
   "Witchess Set",
   "X-32-F snowman crate",
+  "yam",
   "Yeast of Boris",
   "[10882]carton of astral energy drinks",
   "[10883]astral energy drink",
@@ -50393,11 +52339,18 @@ const preferences = [
   "backupCameraReverserEnabled",
   "banishedMonsters",
   "banishedPhyla",
+  "baseballTeam",
   "batWingsBatHoleEntrance",
   "batWingsBatratBurrow",
   "batWingsBeanbatChamber",
   "batWingsGuanoJunction",
   "blackForestProgress",
+  "blessingShieldColdTier",
+  "blessingShieldHotTier",
+  "blessingShieldPhysicalTier",
+  "blessingShieldSleazeTier",
+  "blessingShieldSpookyTier",
+  "blessingShieldStenchTier",
   "bodyguardCharge",
   "bodyguardChatMonster",
   "bondDesert",
@@ -50416,6 +52369,8 @@ const preferences = [
   "charpanemode",
   "chasmBridgeProgress",
   "chateauMonster",
+  "clubEmNextWeekMonster",
+  "clubEmNextWeekMonsterTurn",
   "commerceGhostCombats",
   "commerceGhostItem",
   "cookbookbatIngredientsCharge",
@@ -50435,6 +52390,7 @@ const preferences = [
   "desertExploration",
   "encountersUntilSRChoice",
   "everfullDartPerks",
+  "exerciseLiquidityCharges",
   "familiarSweat",
   "fireExtinguisherBatHoleUsed",
   "fireExtinguisherChasmUsed",
@@ -50449,7 +52405,17 @@ const preferences = [
   "gnasirProgress",
   "gooseDronesRemaining",
   "hasAutumnaton",
+  "hasInterestingCoin",
   "hasMaydayContract",
+  "hasShrunkenHead",
+  "heartstoneBanishUnlocked",
+  "heartstoneBuffUnlocked",
+  "heartstoneKillUnlocked",
+  "heartstoneLetters",
+  "heartstoneLuckUnlocked",
+  "heartstonePalsUnlocked",
+  "heartstoneStunUnlocked",
+  "hellsBellChoirBells",
   "hiddenApartmentProgress",
   "hiddenBowlingAlleyProgress",
   "hiddenHospitalProgress",
@@ -50477,6 +52443,12 @@ const preferences = [
   "lastTrainsetConfiguration",
   "leafletCompleted",
   "ledCandleDropped",
+  "legendaryAcornBanishes",
+  "legendaryAcornFungalReplicas",
+  "legendaryAcornsPlanted",
+  "legendaryNoodlesAmygdala",
+  "legendaryNoodlesSkin",
+  "legendaryNoodlesStomach",
   "lighthouseFinished",
   "lighthouseQuestState",
   "locketPhylum",
@@ -50484,6 +52456,7 @@ const preferences = [
   "loveTunnelAvailable",
   "mainStat",
   "manorDrawerCount",
+  "markYourTerritoryCharges",
   "moonTuned",
   "mountainClimbed",
   "neverendingPartyAlways",
@@ -50491,6 +52464,7 @@ const preferences = [
   "nextAprilBandTurn",
   "nextParanormalActivity",
   "noncombatForcerActive",
+  "noodleSummons",
   "nsChallenge1",
   "nsChallenge2",
   "nsContestants1",
@@ -50545,9 +52519,13 @@ const preferences = [
   "rwbMonsterCount",
   "scrapbookCharges",
   "screechCombats",
+  "seadentConstructKills",
+  "seadentLevel",
   "shenInitiationDay",
   "shenQuestItem",
   "shockingLickCharges",
+  "shrunkenHeadZombieHP",
+  "shrunkenHeadZombieMonster",
   "sidequestArenaCompleted",
   "sidequestFarmCompleted",
   "sidequestJunkyardCompleted",
@@ -50562,6 +52540,7 @@ const preferences = [
   "spookyVHSTapeMonster",
   "spookyVHSTapeMonsterTurn",
   "sweat",
+  "swordOfSWordsMonster",
   "takerSpaceAnchor",
   "takerSpaceGold",
   "takerSpaceMast",
@@ -50572,6 +52551,7 @@ const preferences = [
   "telescope4",
   "telescope5",
   "timesRested",
+  "trackedMonsters",
   "trainsetConfiguration",
   "trainsetPosition",
   "trapperOre",
@@ -50591,20 +52571,44 @@ const preferences = [
   "zootGraftedShoulderLeftFamiliar",
   "zootGraftedShoulderRightFamiliar",
   "_2002MrStoreCreditsCollected",
+  "_alliedRadioDropsUsed",
+  "_alliedRadioMaterielIntel",
   "_aprilBandInstruments",
   "_aprilBandPiccoloUses",
   "_aprilBandSaxophoneUses",
   "_aprilBandTomUses",
   "_aprilBandTubaUses",
+  "_aprilShowerGlobsCollected",
+  "_aprilShowerNorthernExplosion",
+  "_archSpadeDigs",
   "_assertYourAuthorityCast",
   "_aug2Cast",
   "_augSkillsCast",
   "_backUpUses",
   "_banderRunaways",
+  "_baseballInnings",
   "_bastilleGames",
   "_batWingsFreeFights",
   "_batWingsRestUsed",
   "_batWingsSwoopUsed",
+  "_bczBloodBathCasts",
+  "_bczBloodGeyserCasts",
+  "_bczBloodThinnerCasts",
+  "_bczDialitupCasts",
+  "_bczPheromoneCocktailCasts",
+  "_bczRefractedGazeCasts",
+  "_bczSpinalTapasCasts",
+  "_bczSweatBulletsCasts",
+  "_bczSweatEquityCasts",
+  "_beretBuskingUses",
+  "_blackRoseGardenReset",
+  "_blackRoseGardenToday",
+  "_blessingShieldColdReceived",
+  "_blessingShieldHotReceived",
+  "_blessingShieldPhysicalReceived",
+  "_blessingShieldSleazeReceived",
+  "_blessingShieldSpookyReceived",
+  "_blessingShieldStenchReceived",
   "_bookOfFactsTatters",
   "_bookOfFactsWishes",
   "_candyCaneSwordLyle",
@@ -50618,13 +52622,25 @@ const preferences = [
   "_clanFortuneConsultUses",
   "_claraBellUsed",
   "_cloversPurchased",
+  "_clubEmBattlefieldUsed",
+  "_clubEmNextWeekUsed",
+  "_clubEmTimeUsed",
   "_coldMedicineConsults",
   "_cookbookbatCombatsUntilNewQuest",
   "_cookbookbatCrafting",
   "_cookbookbatQuestIngredient",
   "_cookbookbatQuestLastLocation",
   "_cookbookbatQuestMonster",
+  "_coolerYetiAdventures",
+  "_cupOf13sCharges",
+  "_cupOf13sDrops",
+  "_cupOf13sJewels",
+  "_curveballFightsLeft",
+  "_curveballMonster",
   "_cyberFreeFights",
+  "_cyberZone1Turns",
+  "_cyberZone2Turns",
+  "_cyberZone3Turns",
   "_deckCardsDrawn",
   "_deckCardsSeen",
   "_douseFoeUses",
@@ -50648,16 +52664,42 @@ const preferences = [
   "_genieWishesUsed",
   "_gingerbreadMobHitUsed",
   "_glarkCableUses",
+  "_heartstoneBanishUsed",
+  "_heartstoneBuffUsed",
+  "_heartstoneKillUsed",
+  "_heartstoneLuckUsed",
+  "_heartstonePalsUsed",
+  "_heartstoneStunUsed",
+  "_hellsBellChoirDemonsDefeated",
   "_horsery",
   "_hotTubSoaks",
   "_inRun",
   "_inRunBool",
+  "_interestingCoinHeads",
+  "_itemBoughtPerDay12308",
+  "_itemBoughtPerDay12310",
+  "_itemBoughtPerDay12311",
+  "_itemBoughtPerDay12312",
   "_kgbTranquilizerDartUses",
+  "_knuckleboneDrops",
+  "_knuckleboneRests",
   "_lastDailyDungeonRoom",
+  "_lastMobiusStripTurn",
   "_lastSausageMonsterTurn",
   "_latteBanishUsed",
   "_latteRefillsUsed",
+  "_laughingStockCharges",
+  "_laughingStockFruitDropped",
   "_leafMonstersFought",
+  "_legendaryAcornBridgeParts",
+  "_legendaryAcornsUsed",
+  "_legendaryAcornZonesToday",
+  "_legendaryLasagmbieMana",
+  "_legendaryNoodlesSpleen",
+  "_legendaryPastaWandCrafting",
+  "_legendaryPastaWaveCast",
+  "_legendarySpiceGhostFood",
+  "_legendaryVermincelliFreeRats",
   "_loveTunnelUsed",
   "_machineTunnelsAdv",
   "_macrometeoriteUses",
@@ -50673,6 +52715,7 @@ const preferences = [
   "_mimicEggsObtained",
   "_miniKiwiIntoxicatingSpiritsBought",
   "_missileLauncherUsed",
+  "_mobiusStripEncounters",
   "_molehillMountainUsed",
   "_monkeyPawWishesUsed",
   "_monsterHabitatsFightsLeft",
@@ -50683,6 +52726,8 @@ const preferences = [
   "_neverendingPartyToday",
   "_nextColdMedicineConsult",
   "_olfactionsUsed",
+  "_partialTombstonesUsed",
+  "_perilLocations",
   "_photoBoothEffects",
   "_photoBoothEquipment",
   "_photocopyUsed",
@@ -50701,6 +52746,9 @@ const preferences = [
   "_sausageFights",
   "_sausagesEaten",
   "_sausagesMade",
+  "_seadentLightningUsed",
+  "_seadentWaveUsed",
+  "_seadentWaveZone",
   "_sealsSummoned",
   "_septEmberBalanceChecked",
   "_shadowAffinityToday",
@@ -50717,12 +52765,16 @@ const preferences = [
   "_structuralEmberUsed",
   "_surprisinglySweetSlashUsed",
   "_sweatOutSomeBoozeUsed",
+  "_swordOfSWordsKills",
+  "_swordOfSWordsMonsterChanged",
   "_takerSpaceSuppliesDelivered",
+  "_timeCopsFoughtToday",
   "_timeSpinnerMinutesUsed",
   "_trickOrTreatBlock",
   "_turkeyBlastersUsed",
   "_universeCalculated",
   "_usedReplicaBatoomerang",
+  "_vibratingDemonsDefeated",
   "_voidFreeFights",
   "_witchessBuff",
   "_witchessFights",

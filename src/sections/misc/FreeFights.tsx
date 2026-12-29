@@ -2,6 +2,7 @@ import {
   availableAmount,
   canAdventure,
   getCampground,
+  getProperty,
   isUnrestricted,
   myAscensions,
   myClass,
@@ -21,6 +22,19 @@ import { renderSourceList, Source } from "../../util/source";
 import { plural } from "../../util/text";
 
 const FREE_FIGHTS: Source[] = [
+  {
+    name: "Baseball Diamond",
+    remaining: () =>
+      getProperty("_curveballMonster")
+        ? +getProperty("_curveballFightsLeft")
+        : 0,
+    render: ({ remaining }) => (
+      <Line>
+        {plural(remaining, "free curveball copy", "free curveball copies")} of{" "}
+        {getProperty("_curveballMonster")}.
+      </Line>
+    ),
+  },
   {
     name: "Snojo",
     remaining: () =>

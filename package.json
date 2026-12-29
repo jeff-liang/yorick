@@ -44,6 +44,7 @@
     "ts-morph": "^24.0.0"
   },
   "scripts": {
+    "test": "vite-node --config tests/vite.config.ts tests/resources.test.ts",
     "start": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",

@@ -76,9 +76,24 @@ import SeptEmberCenser from "./resources/2024/SeptEmberCenser";
 import SpringShoes from "./resources/2024/SpringShoes";
 import TakerSpace from "./resources/2024/TakerSpace";
 import TearawayPants from "./resources/2024/TearawayPants";
+import AlliedRadioBackpack from "./resources/2025/AlliedRadioBackpack";
+import AprilShowerThoughts from "./resources/2025/AprilShowerThoughts";
+import BloodCubicZirconia from "./resources/2025/BloodCubicZirconia";
+import CoolerYeti from "./resources/2025/CoolerYeti";
 import CyberRealm from "./resources/2025/CyberRealm";
 import Leprecondo from "./resources/2025/Leprecondo";
 import McHugeLargeDuffelBag from "./resources/2025/McHugeLargeDuffelBag";
+import MobiusRing from "./resources/2025/MobiusRing";
+import Monodent from "./resources/2025/Monodent";
+import PeridotOfPeril from "./resources/2025/PeridotOfPeril";
+import PrismaticBeret from "./resources/2025/PrismaticBeret";
+import ShrunkenHead from "./resources/2025/ShrunkenHead";
+import SkeletonOfCrimboPast from "./resources/2025/SkeletonOfCrimboPast";
+import ArchaeologistsSpade from "./resources/2026/ArchaeologistsSpade";
+import BaseballDiamond from "./resources/2026/BaseballDiamond";
+import EternityCodpiece from "./resources/2026/EternityCodpiece";
+import Heartstone from "./resources/2026/Heartstone";
+import LegendarySealClubbingClub from "./resources/2026/LegendarySealClubbingClub";
 import Numberology from "./resources/skill/Numberology";
 import TranscendentOlfaction from "./resources/skill/TranscendentOlfaction";
 
@@ -189,6 +204,23 @@ const ResourceSection = () => (
       CyberRealm,
       McHugeLargeDuffelBag,
       Leprecondo,
+      AlliedRadioBackpack,
+      AprilShowerThoughts,
+      BloodCubicZirconia,
+      CoolerYeti,
+      MobiusRing,
+      Monodent,
+      PeridotOfPeril,
+      PrismaticBeret,
+      ShrunkenHead,
+      SkeletonOfCrimboPast,
+
+      /* 2026 */
+      ArchaeologistsSpade,
+      BaseballDiamond,
+      EternityCodpiece,
+      Heartstone,
+      LegendarySealClubbingClub,
 
       /* Nags only */
       BeatenUp,

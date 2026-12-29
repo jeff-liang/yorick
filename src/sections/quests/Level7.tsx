@@ -4,6 +4,7 @@ import {
   equippedItem,
   haveEquipped,
   initiativeModifier,
+  Item,
   itemDropModifier,
   itemType,
   myLocation,
@@ -27,6 +28,8 @@ import QuestTile from "../../components/QuestTile";
 import Tile from "../../components/Tile";
 import { NagPriority } from "../../contexts/NagContext";
 import useNag from "../../hooks/useNag";
+import { remainingUses, usefulNookDigs } from "../../resourceInfo/daily";
+import { haveUnrestricted } from "../../util/available";
 import { monsterLevelWithPercent } from "../../util/calc";
 import { atStep, Step } from "../../util/quest";
 import { plural } from "../../util/text";
@@ -159,6 +162,14 @@ const Level7: FC = () => {
   const dragonReady =
     nookEvil === 0 && nicheEvil === 0 && crannyEvil === 0 && alcoveEvil === 0;
 
+  const digs =
+    nookEvil > 13 && haveUnrestricted(Item.get("Archaeologist's Spade"))
+      ? usefulNookDigs(
+          nookEvil,
+          evilEyeCount,
+          remainingUses("_archSpadeDigs", 11),
+        )
+      : 0;
   let mainElement = <Line>Kill the Bonerdagon.</Line>;
 
   if (!dragonReady) {
@@ -170,6 +181,11 @@ const Level7: FC = () => {
           </Line>
         )}
         {getZoneDisplay("Nook", nookEvil, "+item drop, banish", [
+          ...(digs > 0
+            ? [
+                `Use up to ${plural(digs, "Spade dig")} for free skeleton kills.`,
+              ]
+            : []),
           `${Math.min(100, (1 + itemDropModifier() / 100) * 20).toFixed(
             0,
           )}% chance of evil eyes.`,
@@ -183,9 +199,10 @@ const Level7: FC = () => {
           />,
         ])}
         {getZoneDisplay("Cranny", crannyEvil, "+ML, -combat", [
-          `~${Math.max(3, Math.sqrt(Math.max(monsterLevelWithPercent(), 0))).toFixed(
-            1,
-          )} evil per swarm of ghuol whelps`,
+          `~${Math.max(
+            3,
+            Math.sqrt(Math.max(monsterLevelWithPercent(), 0)),
+          ).toFixed(1)} evil per swarm of ghuol whelps`,
           "Pick 4th option in NC.",
         ])}
         {getZoneDisplay("Alcove", alcoveEvil, "+init, -combat", [

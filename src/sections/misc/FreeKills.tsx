@@ -12,6 +12,8 @@ import { FC } from "react";
 
 import Line from "../../components/Line";
 import Tile from "../../components/Tile";
+import { remainingUses } from "../../resourceInfo/daily";
+import { haveUnrestricted } from "../../util/available";
 import { inventoryLink } from "../../util/links";
 import { plural } from "../../util/text";
 
@@ -52,6 +54,25 @@ interface FreeKillSource {
 
 const SHERIFF_PIECES = $items`Sheriff pistol, Sheriff badge, Sheriff moustache`;
 const FREE_KILL_SOURCES: FreeKillSource[] = [
+  {
+    source: [
+      "Legendary club",
+      () => haveUnrestricted(Item.get("legendary seal-clubbing club")),
+    ],
+    thing: Skill.get("Club 'Em Back in Time"),
+    caption: () => "Back in Time kill without drops",
+    captionPlural: () => "Back in Time kills without drops",
+    remaining: () => remainingUses("_clubEmTimeUsed", 5),
+  },
+  {
+    source: [
+      "Archaeologist's Spade",
+      () => haveUnrestricted(Item.get("Archaeologist's Spade")),
+    ],
+    thing: Item.get("Archaeologist's Spade"),
+    caption: () => "skeleton dig",
+    remaining: () => remainingUses("_archSpadeDigs", 11),
+  },
   {
     source: $skill`Shattering Punch`,
     thing: $skill`Shattering Punch`,

@@ -1,6 +1,7 @@
 import {
   availableAmount,
   haveEquipped,
+  Item,
   mySpleenUse,
   spleenLimit,
 } from "kolmafia";
@@ -8,13 +9,28 @@ import { $familiar, $item, $skill, CinchoDeMayo, clamp, get } from "libram";
 
 import Line from "../components/Line";
 import { haveUnrestricted } from "../util/available";
-import { inventoryLink, skillLink } from "../util/links";
+import { inventoryActionLink, inventoryLink, skillLink } from "../util/links";
 import { Source } from "../util/source";
 import { plural, truthy } from "../util/text";
+
+import { remainingUses } from "./daily";
 
 const JELLYFISH_PROBABILITY = [1, 1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 20];
 
 export const FORCE_SOURCES: Source[] = [
+  {
+    name: "Allied Radio Backpack",
+    remaining: () =>
+      haveUnrestricted(Item.get("Allied Radio Backpack"))
+        ? remainingUses("_alliedRadioDropsUsed", 3)
+        : 0,
+    render: ({ remaining }) => (
+      <Line href={inventoryActionLink("requestdrop")}>
+        {plural(remaining, "Sniper Support request")} (shared with other
+        airdrops).
+      </Line>
+    ),
+  },
   {
     name: "Clara's bell",
     remaining: () =>

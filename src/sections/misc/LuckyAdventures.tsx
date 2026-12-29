@@ -1,5 +1,5 @@
 import { List } from "@chakra-ui/react";
-import { availableAmount } from "kolmafia";
+import { availableAmount, Item } from "kolmafia";
 import {
   $effect,
   $item,
@@ -18,6 +18,8 @@ import MainLink from "../../components/MainLink";
 import Tile from "../../components/Tile";
 import { NagPriority } from "../../contexts/NagContext";
 import useNag from "../../hooks/useNag";
+import { flag } from "../../resourceInfo/daily";
+import { gemstone } from "../../resourceInfo/gems";
 import { haveUnrestricted } from "../../util/available";
 import { inventoryLink, parentPlaceLink, skillLink } from "../../util/links";
 import { questFinished } from "../../util/quest";
@@ -31,6 +33,20 @@ interface LuckySource {
 }
 
 const LUCKY_SOURCES: LuckySource[] = [
+  {
+    name: "Heartstone",
+    remaining: () =>
+      Number(
+        flag("heartstoneLuckUnlocked") &&
+          !flag("_heartstoneLuckUsed") &&
+          gemstone(Item.get("Heartstone")).available,
+      ),
+    render: () => (
+      <Line equipItem={gemstone(Item.get("Heartstone")).gear}>
+        1 Heartstone LUCK cast.
+      </Line>
+    ),
+  },
   {
     name: "Hermit",
     remaining: () =>

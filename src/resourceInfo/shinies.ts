@@ -1,4 +1,11 @@
-import { availableAmount, getWorkshed, isUnrestricted, Item } from "kolmafia";
+import {
+  availableAmount,
+  getMonsters,
+  getWorkshed,
+  isUnrestricted,
+  Item,
+  Location,
+} from "kolmafia";
 
 import { haveUnrestricted } from "../util/available";
 import { isNormalCampgroundPath } from "../util/paths";
@@ -125,8 +132,13 @@ const previewOrder = [...bellPassives].sort(
   (a, b) => Number(b.bits === familiarXP) - Number(a.bits === familiarXP),
 );
 
+// Locations such as the Shore have an adventure ID but no monster pool.
+export function hasBellTargets(zone: Location) {
+  return zone.id > 0 && (getMonsters(zone)?.length ?? 0) > 0;
+}
+
 export function bellTargets(
-  lookup: (prefix: string) => { id: number; name: string },
+  lookup: (prefix: string) => { id: number; name: string } | null | undefined,
 ) {
   const groups = new Map<
     number,
@@ -134,7 +146,7 @@ export function bellTargets(
   >();
   for (const passive of previewOrder) {
     const monster = lookup(passive.bits);
-    if (monster.id <= 0) continue;
+    if (!monster || monster.id <= 0) continue;
     const group = groups.get(monster.id) ?? { name: monster.name, options: [] };
     group.options.push(passive);
     groups.set(monster.id, group);

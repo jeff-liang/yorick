@@ -27,6 +27,7 @@ import {
   bellTargets,
   choirInstalled,
   familiarXP,
+  hasBellTargets,
   retuneInterval,
   vibratingFights,
 } from "../../../resourceInfo/shinies";
@@ -39,7 +40,7 @@ import { plural } from "../../../util/text";
 // Only the first four bells select the monster. A fixed active demon lets
 // Tome cache the same lookup across all demon previews.
 function replacement(zone: Location, prefix: string) {
-  return remoteCall<Monster>(
+  return remoteCall<Monster | null>(
     "hellsBellsDemonReplacement",
     [zone, `${prefix}001`],
     Monster.none,
@@ -142,9 +143,15 @@ function BellOptimizer({ zone, current, free, cooldown }: PreviewProps) {
   );
 }
 
-function ChoirPreview({ zone, current, free, cooldown }: PreviewProps) {
+function ChoirPreview({
+  zone,
+  current,
+  free,
+  cooldown,
+  hasTargets,
+}: PreviewProps & { hasTargets: boolean }) {
   const [open, setOpen] = useState(false);
-  const xpTarget = zone.id > 0 ? replacement(zone, familiarXP) : null;
+  const xpTarget = hasTargets ? replacement(zone, familiarXP) : null;
   return (
     <>
       <Line
@@ -161,6 +168,8 @@ function ChoirPreview({ zone, current, free, cooldown }: PreviewProps) {
       </Line>
       {zone.id <= 0 ? (
         <Line>Choose an adventure zone to preview replacements.</Line>
+      ) : !hasTargets ? (
+        <Line>No monsters to replace in {zone.identifierString}.</Line>
       ) : (
         <details onToggle={(event) => setOpen(event.currentTarget.open)}>
           <summary style={{ cursor: "pointer" }}>
@@ -220,8 +229,9 @@ function InstalledChoir({
   const demons = remainingUses("_hellsBellChoirDemonsDefeated", 66);
   const free = vibratingFights();
   const zone = myLocation();
+  const hasTargets = demons > 0 && hasBellTargets(zone);
   const target =
-    setting && setting.demon !== "No demon" && demons && zone.id > 0
+    setting && setting.demon !== "No demon" && hasTargets
       ? replacement(zone, bits.slice(0, 4))
       : null;
   return (
@@ -278,6 +288,7 @@ function InstalledChoir({
       )}
       {demons > 0 ? (
         <ChoirPreview
+          hasTargets={hasTargets}
           zone={zone}
           current={bits}
           free={free}

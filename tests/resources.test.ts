@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { Item, remoteCallFunction, setRemoteCallFunction } from "kolmafia";
+import {
+  Item,
+  Location,
+  remoteCallFunction,
+  setRemoteCallFunction,
+} from "kolmafia";
 
 import {
   bloodCost,
@@ -20,6 +25,7 @@ import {
   bellTargets,
   coinInterest,
   cupFights,
+  hasBellTargets,
   tombstoneSupply,
 } from "../src/resourceInfo/shinies";
 
@@ -214,4 +220,37 @@ test("silencing a demon retains the timer and missing data does not reset it", (
   assert.equal(bellCooldown("", "1001010", 100).remaining, null);
   assert.equal(bellCooldown("1001010:", "1001010", 104).remaining, null);
   assert.equal(bellCooldown("1001010:111", "1001010", 104).remaining, 7);
+});
+
+test("the Shore has an adventure ID but no bell targets", (t) => {
+  const original = remoteCallFunction;
+  t.after(() => setRemoteCallFunction(original));
+  const shore = {
+    id: 355,
+    identifierString: "The Shore, Inc. Travel Agency",
+  } as Location;
+  setRemoteCallFunction(
+    <T>(name: string, [zone]: unknown[], fallback: T): T => {
+      if (name === "getMonsters") {
+        return (zone === shore ? [] : [{ id: 1 }]) as T;
+      }
+      return fallback;
+    },
+  );
+  assert.equal(hasBellTargets(shore), false);
+  assert.equal(hasBellTargets({ id: 15 } as Location), true);
+});
+
+test("the bell optimizer skips null replacements without losing valid options", () => {
+  assert.deepEqual(
+    bellTargets(() => null),
+    [],
+  );
+  const groups = bellTargets((prefix) =>
+    prefix === "1001" ? { id: 42, name: "test monster" } : null,
+  );
+  assert.deepEqual(
+    groups.map((group) => group.options.map((option) => option.bits)),
+    [["1001"]],
+  );
 });

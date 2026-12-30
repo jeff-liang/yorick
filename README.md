@@ -5,7 +5,7 @@ Welcome to YORICK, Your Own Relay Interface for Contemplating the Kingdom. yoric
 ## Install
 
 ```
-git checkout loathers/yorick release
+git checkout jeff-liang/yorick release
 ```
 
 You can then activate YORICK from the relay scripts menu in the relay browser.

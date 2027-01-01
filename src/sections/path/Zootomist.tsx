@@ -1,12 +1,13 @@
 import { List } from "@chakra-ui/react";
 import { Familiar, myClass, myFamiliar, myLevel } from "kolmafia";
-import { $class, $effect, $familiar, $familiars, get, have } from "libram";
+import { $class, $effect, $familiar, $familiars, have } from "libram";
 import { FC, useMemo } from "react";
 
 import Line from "../../components/Line";
 import Tile from "../../components/Tile";
 import { NagPriority } from "../../contexts/NagContext";
 import useNag from "../../hooks/useNag";
+import { graftId } from "../../questInfo/zootomist";
 import { haveUnrestricted } from "../../util/available";
 import { commaSeparate, plural, separate, truthy } from "../../util/text";
 
@@ -45,8 +46,11 @@ const Zootomist: FC = () => {
 
   const yrFamiliars = $familiars`Quantum Entangler, Foul Ball`;
   const banishFamiliars = $familiars`Phantom Limb, Dire Cassava`;
-  const leftFoot = get("zootGraftedFootLeftFamiliar");
-  const rightFoot = get("zootGraftedFootRightFamiliar");
+  const leftId = enable ? graftId("zootGraftedFootLeftFamiliar") : null;
+  const rightId = enable ? graftId("zootGraftedFootRightFamiliar") : null;
+  const kickFamiliars = [...yrFamiliars, ...banishFamiliars];
+  const leftFoot = kickFamiliars.find((familiar) => familiar.id === leftId);
+  const rightFoot = kickFamiliars.find((familiar) => familiar.id === rightId);
   const hasYR =
     leftFoot && yrFamiliars.includes(leftFoot)
       ? "left"
@@ -110,14 +114,14 @@ const Zootomist: FC = () => {
 
   if (!enable || myLevel() >= 13) return null;
 
-  const head = get("zootGraftedHeadFamiliar");
+  const head = graftId("zootGraftedHeadFamiliar");
   const shoulders = [
-    get("zootGraftedShoulderLeftFamiliar"),
-    get("zootGraftedShoulderRightFamiliar"),
+    graftId("zootGraftedShoulderLeftFamiliar"),
+    graftId("zootGraftedShoulderRightFamiliar"),
   ];
   const butt = [
-    get("zootGraftedButtCheekLeftFamiliar"),
-    get("zootGraftedButtCheekRightFamiliar"),
+    graftId("zootGraftedButtCheekLeftFamiliar"),
+    graftId("zootGraftedButtCheekRightFamiliar"),
   ];
   const headShouldersButt = truthy([head, ...shoulders, ...butt]);
 
@@ -164,19 +168,18 @@ const Zootomist: FC = () => {
             Could graft {myFamiliar().identifierString} now!
           </Line>
         ))}
-      {!get("zootGraftedNippleLeftFamiliar") &&
+      {!graftId("zootGraftedNippleLeftFamiliar") &&
         familiarsWithGoals("Left Nipple", suggestedLeftNipple)}
-      {!get("zootGraftedNippleRightFamiliar") &&
+      {!graftId("zootGraftedNippleRightFamiliar") &&
         familiarsWithGoals("Right Nipple", suggestedRightNipple)}
-      {!get("zootGraftedFootLeftFamiliar") && suggestedLeftKick.length > 0 && (
+      {!leftId && suggestedLeftKick.length > 0 && (
         <Line>Left Kick (free YR): {commaSeparate(suggestedLeftKick)}.</Line>
       )}
-      {!get("zootGraftedFootRightFamiliar") &&
-        suggestedRightKick.length > 0 && (
-          <Line>
-            Right Kick (free banish): {commaSeparate(suggestedRightKick)}.
-          </Line>
-        )}
+      {!rightId && suggestedRightKick.length > 0 && (
+        <Line>
+          Right Kick (free banish): {commaSeparate(suggestedRightKick)}.
+        </Line>
+      )}
       {headShouldersButt.length < 5 && suggestedHead.length > 0 && (
         <Line>
           {separate(

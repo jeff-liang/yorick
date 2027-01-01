@@ -8,6 +8,7 @@ import {
   setRemoteCallFunction,
 } from "kolmafia";
 
+import { graftId } from "../src/questInfo/zootomist";
 import {
   bloodCost,
   cyberMilestone,
@@ -253,4 +254,21 @@ test("the bell optimizer skips null replacements without losing valid options", 
     groups.map((group) => group.options.map((option) => option.bits)),
     [["1001"]],
   );
+});
+
+test("Zootomist grafts never send toFamiliar conversions to the relay", (t) => {
+  const original = remoteCallFunction;
+  t.after(() => setRemoteCallFunction(original));
+  let stored = "";
+  setRemoteCallFunction(<T>(name: string, args: unknown[]): T => {
+    assert.equal(name, "getProperty");
+    assert.deepEqual(args, ["zootGraftedFootLeftFamiliar"]);
+    return stored as T;
+  });
+  for (const invalid of ["", "0", "-1", "none", "12foo", "1.5"]) {
+    stored = invalid;
+    assert.equal(graftId("zootGraftedFootLeftFamiliar"), null);
+  }
+  stored = "42";
+  assert.equal(graftId("zootGraftedFootLeftFamiliar"), 42);
 });

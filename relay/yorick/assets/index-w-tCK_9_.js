@@ -37373,6 +37373,12 @@ function useNag(callback, dependencies) {
     withNag(id2, priority, imageUrl, node2);
   }, [memoizedCallback, withNag]);
 }
+function graftId(property) {
+  const raw = getProperty(property);
+  if (!/^[1-9]\d*$/.test(raw)) return null;
+  const id2 = Number(raw);
+  return Number.isSafeInteger(id2) ? id2 : null;
+}
 function filterHave(obj) {
   return Object.fromEntries(
     Object.entries(obj).map(([tag, familiars]) => [
@@ -37399,8 +37405,11 @@ const Zootomist = () => {
   const enable = myClass() === $class`Zootomist`;
   const yrFamiliars = $familiars`Quantum Entangler, Foul Ball`;
   const banishFamiliars = $familiars`Phantom Limb, Dire Cassava`;
-  const leftFoot = get$1("zootGraftedFootLeftFamiliar");
-  const rightFoot = get$1("zootGraftedFootRightFamiliar");
+  const leftId = enable ? graftId("zootGraftedFootLeftFamiliar") : null;
+  const rightId = enable ? graftId("zootGraftedFootRightFamiliar") : null;
+  const kickFamiliars = [...yrFamiliars, ...banishFamiliars];
+  const leftFoot = kickFamiliars.find((familiar) => familiar.id === leftId);
+  const rightFoot = kickFamiliars.find((familiar) => familiar.id === rightId);
   const hasYR = leftFoot && yrFamiliars.includes(leftFoot) ? "left" : rightFoot && yrFamiliars.includes(rightFoot) ? "right" : null;
   const hasBanish = leftFoot && banishFamiliars.includes(leftFoot) ? "left" : rightFoot && banishFamiliars.includes(rightFoot) ? "right" : null;
   const feet = reactExports.useMemo(
@@ -37442,14 +37451,14 @@ const Zootomist = () => {
     [enable, feet, hasBanish, hasELB]
   );
   if (!enable || myLevel() >= 13) return null;
-  const head = get$1("zootGraftedHeadFamiliar");
+  const head = graftId("zootGraftedHeadFamiliar");
   const shoulders = [
-    get$1("zootGraftedShoulderLeftFamiliar"),
-    get$1("zootGraftedShoulderRightFamiliar")
+    graftId("zootGraftedShoulderLeftFamiliar"),
+    graftId("zootGraftedShoulderRightFamiliar")
   ];
   const butt = [
-    get$1("zootGraftedButtCheekLeftFamiliar"),
-    get$1("zootGraftedButtCheekRightFamiliar")
+    graftId("zootGraftedButtCheekLeftFamiliar"),
+    graftId("zootGraftedButtCheekRightFamiliar")
   ];
   const headShouldersButt = truthy([head, ...shoulders, ...butt]);
   const suggestedHead = $familiars`Mechanical Songbird, Exotic Parrot, Baby Z-Rex, Smiling Rat, Jumpsuited Hound Dog, Ghuol Whelp, Ragamuffin Imp`.filter(haveUnrestricted).slice(0, 6 - headShouldersButt.length);
@@ -37492,14 +37501,14 @@ const Zootomist = () => {
           myFamiliar().identifierString,
           " now!"
         ] })),
-        !get$1("zootGraftedNippleLeftFamiliar") && familiarsWithGoals("Left Nipple", suggestedLeftNipple),
-        !get$1("zootGraftedNippleRightFamiliar") && familiarsWithGoals("Right Nipple", suggestedRightNipple),
-        !get$1("zootGraftedFootLeftFamiliar") && suggestedLeftKick.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        !graftId("zootGraftedNippleLeftFamiliar") && familiarsWithGoals("Left Nipple", suggestedLeftNipple),
+        !graftId("zootGraftedNippleRightFamiliar") && familiarsWithGoals("Right Nipple", suggestedRightNipple),
+        !leftId && suggestedLeftKick.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
           "Left Kick (free YR): ",
           commaSeparate(suggestedLeftKick),
           "."
         ] }),
-        !get$1("zootGraftedFootRightFamiliar") && suggestedRightKick.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+        !rightId && suggestedRightKick.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
           "Right Kick (free banish): ",
           commaSeparate(suggestedRightKick),
           "."
@@ -43035,11 +43044,15 @@ function bellCooldown(record, bits, turn) {
 const previewOrder = [...bellPassives].sort(
   (a, b2) => Number(b2.bits === familiarXP) - Number(a.bits === familiarXP)
 );
+function hasBellTargets(zone) {
+  var _a2;
+  return zone.id > 0 && (((_a2 = getMonsters(zone)) == null ? void 0 : _a2.length) ?? 0) > 0;
+}
 function bellTargets(lookup) {
   const groups = /* @__PURE__ */ new Map();
   for (const passive of previewOrder) {
     const monster = lookup(passive.bits);
-    if (monster.id <= 0) continue;
+    if (!monster || monster.id <= 0) continue;
     const group2 = groups.get(monster.id) ?? { name: monster.name, options: [] };
     group2.options.push(passive);
     groups.set(monster.id, group2);
@@ -50945,9 +50958,15 @@ function BellOptimizer({ zone, current, free, cooldown }) {
     ] })
   ] });
 }
-function ChoirPreview({ zone, current, free, cooldown }) {
+function ChoirPreview({
+  zone,
+  current,
+  free,
+  cooldown,
+  hasTargets
+}) {
   const [open, setOpen] = reactExports.useState(false);
-  const xpTarget = zone.id > 0 ? replacement(zone, familiarXP) : null;
+  const xpTarget = hasTargets ? replacement(zone, familiarXP) : null;
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs(
       Line,
@@ -50963,7 +50982,11 @@ function ChoirPreview({ zone, current, free, cooldown }) {
         ]
       }
     ),
-    zone.id <= 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Choose an adventure zone to preview replacements." }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { onToggle: (event) => setOpen(event.currentTarget.open), children: [
+    zone.id <= 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx(Line, { children: "Choose an adventure zone to preview replacements." }) : !hasTargets ? /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
+      "No monsters to replace in ",
+      zone.identifierString,
+      "."
+    ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { onToggle: (event) => setOpen(event.currentTarget.open), children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("summary", { style: { cursor: "pointer" }, children: [
         "Optimize bells for ",
         zone.identifierString
@@ -51010,7 +51033,8 @@ function InstalledChoir({
   const demons = remainingUses("_hellsBellChoirDemonsDefeated", 66);
   const free = vibratingFights();
   const zone = myLocation();
-  const target = setting && setting.demon !== "No demon" && demons && zone.id > 0 ? replacement(zone, bits.slice(0, 4)) : null;
+  const hasTargets = demons > 0 && hasBellTargets(zone);
+  const target = setting && setting.demon !== "No demon" && hasTargets ? replacement(zone, bits.slice(0, 4)) : null;
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(Tile, { linkedContent: choir, href: "/campground.php?action=workshed", children: [
     setting && /* @__PURE__ */ jsxRuntimeExports.jsxs(Line, { children: [
       bits,
@@ -51057,6 +51081,7 @@ function InstalledChoir({
     demons > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsx(
       ChoirPreview,
       {
+        hasTargets,
         zone,
         current: bits,
         free,
